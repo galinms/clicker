@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="pixel.pixels.keyBoard">
+  <grid id="27dc6" binding="panel" layout-manager="FormLayout">
+    <rowspec value="center:221px:grow"/>
+    <rowspec value="top:0dlu:noGrow"/>
+    <rowspec value="center:20px:grow"/>
+    <rowspec value="top:0dlu:noGrow"/>
+    <rowspec value="center:20px:grow"/>
+    <colspec value="fill:100px:grow"/>
+    <colspec value="left:4dlu:noGrow"/>
+    <colspec value="fill:33px:grow"/>
+    <colspec value="left:0dlu:noGrow"/>
+    <colspec value="fill:0px:grow"/>
+    <constraints>
+      <xy x="20" y="20" width="500" height="332"/>
+    </constraints>
+    <properties/>
+    <border type="none"/>
+    <children>
+      <component id="5ec6a" class="javax.swing.JTextArea" binding="text">
+        <constraints>
+          <grid row="0" column="0" row-span="1" col-span="5" vsize-policy="6" hsize-policy="6" anchor="0" fill="3" indent="0" use-parent-layout="false">
+            <preferred-size width="150" height="50"/>
+          </grid>
+          <forms defaultalign-horz="false" defaultalign-vert="false"/>
+        </constraints>
+        <properties/>
+      </component>
+      <component id="7d49c" class="javax.swing.JComboBox" binding="serviceCommand">
+        <constraints>
+          <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
+          <forms/>
+        </constraints>
+        <properties/>
+      </component>
+      <component id="9041c" class="javax.swing.JComboBox" binding="serviceCommand2">
+        <constraints>
+          <grid row="2" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
+          <forms/>
+        </constraints>
+        <properties>
+          <model>
+            <item value="нажать + отжать"/>
+            <item value="нажать"/>
+            <item value="отжать"/>
+          </model>
+        </properties>
+      </component>
+      <component id="bff61" class="javax.swing.JButton" binding="doneButton">
+        <constraints>
+          <grid row="4" column="4" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+          <forms/>
+        </constraints>
+        <properties>
+          <text value="Готово"/>
+        </properties>
+      </component>
+      <component id="edc0f" class="javax.swing.JSpinner" binding="delay">
+        <constraints>
+          <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
+          <forms defaultalign-horz="false"/>
+        </constraints>
+        <properties/>
+      </component>
+      <component id="99c0b" class="javax.swing.JLabel">
+        <constraints>
+          <grid row="4" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+          <forms/>
+        </constraints>
+        <properties>
+          <text value="Задержка перед(1/1000 сек)"/>
+        </properties>
+      </component>
+    </children>
+  </grid>
+</form>

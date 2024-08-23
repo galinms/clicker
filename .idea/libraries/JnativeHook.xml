@@ -1,0 +1,10 @@
+<component name="libraryTable">
+  <library name="JnativeHook">
+    <CLASSES>
+      <root url="file://C:/test/Plagins/JnativeHook" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+    <jarDirectory url="file://C:/test/Plagins/JnativeHook" recursive="false" />
+  </library>
+</component>
