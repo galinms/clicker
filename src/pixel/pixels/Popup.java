@@ -342,7 +342,7 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 				return;
 			}
 		}
-		function = new MyClass();
+		function = new MyClass("main", true);
 	}
 	
 	public void updateList() {

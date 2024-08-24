@@ -20,7 +20,12 @@ public class BreakForCommand extends Command {
 	
 	@Override
 	public void addToCommandList(Program.MyClass myClass) {
-		myClass.other.add(this);
+		myClass.breakForCommands.add(this);
+	}
+	
+	@Override
+	public void run(Program program) {
+	
 	}
 	
 }

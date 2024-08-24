@@ -15,7 +15,6 @@ public class StartProgram {
 	private final MyClass myClass;
 	private final Program program;
 	
-	
 	private final Logger logger = Logger.getLogger(getClass().getName());
 	
 	public static boolean breakFor = false;

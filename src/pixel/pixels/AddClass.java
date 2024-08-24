@@ -44,10 +44,8 @@ public class AddClass extends JFrame {
 		});
 		save.addActionListener(e -> {
 			if (element == null) {
-				Program.MyClass clazz = new Program.MyClass();
-				clazz.thread = thread.isSelected();
-				clazz.name = name.getText();
-				clazz.other = new ArrayList<>();
+				Program.MyClass clazz = new Program.MyClass(name.getText(), thread.isSelected());
+				clazz.breakForCommands = new ArrayList<>();
 				clazz.commands = new ArrayList<>();
 				clazz.textCommands = new ArrayList<>();
 				clazz.fieldCommands = new ArrayList<>();
