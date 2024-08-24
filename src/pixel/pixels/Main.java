@@ -27,8 +27,6 @@ public class Main extends JFrame {
 	private JButton b5;
 	private JTextField l;
 	
-	public Popup popup;
-	
 	public Main() {
 		super("Проводник");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
