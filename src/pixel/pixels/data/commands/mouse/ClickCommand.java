@@ -1,8 +1,11 @@
 package pixel.pixels.data.commands.mouse;
 
+import pixel.pixels.Main;
 import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.Command;
-import pixel.pixels.data.commands.Commands;
+
+import javax.swing.*;
+import java.awt.*;
 
 public class ClickCommand extends Command {
 	
@@ -12,7 +15,7 @@ public class ClickCommand extends Command {
 	
 	public ClickCommand(int button, Mode mode, long clickDelay, int place, long delay) {
 		
-		super(Commands.mouseClick, place, delay);
+		super(place, delay);
 		this.clickDelay = clickDelay;
 		this.button = button;
 		this.mode = mode;
@@ -20,7 +23,29 @@ public class ClickCommand extends Command {
 	}
 	
 	@Override
-	public void run(Program.MyClass myClass, Program program) {
+	public void gui(JPanel panel) {
+		panel.setLayout(new GridLayout(2, 2));
+		String g = "Пкм";
+		if (button == 0) g = "Лкм";
+		else if (button == 1) g = "Скм";
+		panel.add(new JLabel("Клик мышью"));
+		panel.add(new JLabel("Клавиша: " + g));
+		panel.add(new JLabel("Задержка: " + delay));
+		panel.add(new JLabel("Время нажатия: " + clickDelay));
+	}
+	
+	@Override
+	public void addToCommandList(Program.MyClass myClass) {
+		myClass.mouseClickCommands.add(this);
+	}
+	
+	@Override
+	public void changeElement() {
+		Main.m.popup.mouseClick.setVisible(this);
+	}
+	
+	@Override
+	public void run(Program program) {
 		switch (mode) {
 			case click -> robot.mouseClick(button, clickDelay);
 			case down -> robot.mousePress(button);

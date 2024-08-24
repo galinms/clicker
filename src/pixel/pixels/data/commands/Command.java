@@ -3,8 +3,8 @@ package pixel.pixels.data.commands;
 import com.myCompany.name.Robot;
 import pixel.pixels.data.Program;
 
+import javax.swing.*;
 import java.awt.*;
-import java.util.logging.Level;
 import java.util.logging.Logger;
 
 public class Command {
@@ -20,21 +20,22 @@ public class Command {
 		}
 	}
 	
-	public Commands commandName;
 	public long delay;
 	public int place;
 	
-	public Command(Commands commandName, int place, long delay) {
+	public Command(int place, long delay) {
 		
-		this.commandName = commandName;
 		this.place = place;
 		this.delay = delay;
 		
 	}
 	
-	public void run(Program.MyClass myClass, Program program) {
-		logger.log(Level.WARNING, "{0} - неизвестная комманда", commandName);
-	}
+	public void run(Program program) {}
+	
+	public void gui(JPanel panel) {}
+	
+	public void addToCommandList(Program.MyClass myClass) {}
+	public void changeElement() {}
 	
 	protected boolean isInt(String s) {
 		try {
@@ -47,7 +48,7 @@ public class Command {
 	
 	@Override
 	public String toString() {
-		return "Command{" + "commandName=" + commandName + ", delay=" + delay + ", place=" + place + '}';
+		return "Command{name = '" + getClass().getSimpleName() + "', delay = '" + delay + "', place = '" + place + "'}";
 	}
 	
 }

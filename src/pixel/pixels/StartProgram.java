@@ -34,7 +34,7 @@ public class StartProgram {
 				if (!Main.m.popup.isStarted) return;
 				if (breakForL) return;
 				sleep(c.delay);
-				c.run(myClass, program);
+				c.run(program);
 			}
 			if (myClass.name.equals("main")) {
 				Main.m.popup.isStarted = false;

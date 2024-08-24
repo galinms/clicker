@@ -2,10 +2,9 @@ package pixel.pixels;
 
 import com.github.kwhat.jnativehook.NativeHookException;
 
-import javax.swing.*;
 import java.io.IOException;
 
-public class Main extends JFrame {
+public class Main {
 	
 	public static final Main m = new Main();
 	

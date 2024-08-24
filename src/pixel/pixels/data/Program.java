@@ -2,7 +2,6 @@ package pixel.pixels.data;
 
 import com.google.gson.Gson;
 import pixel.pixels.data.commands.Command;
-import pixel.pixels.data.commands.Commands;
 import pixel.pixels.data.commands.PrintCommand;
 import pixel.pixels.data.commands.TextCommand;
 import pixel.pixels.data.commands.custom.FieldCommand;
@@ -27,6 +26,8 @@ public class Program {
 	public List<Field> runFields = new ArrayList<>();
 	
 	private static final Logger logger = Logger.getLogger(Program.class.getName());
+	
+	
 	
 	public void setRunFields() {
 		runFields = new ArrayList<>();
@@ -73,7 +74,7 @@ public class Program {
 		
 		@Override
 		public String toString() {
-			return "Field{Name='" + name + "'; Value='" + (isNum ? intValue : boolValue) + "'}";
+			return "Field{Name = '" + name + "'; Value = '" + (isNum ? intValue : boolValue) + "'}";
 		}
 		
 	}
@@ -108,7 +109,7 @@ public class Program {
 		for (MyClass cl : pr.classes) {
 			cl.commands = new ArrayList<>();
 			int i = cl.mouseClickCommands.size() + cl.ifCommands.size() + cl.forCommands.size() + cl.textCommands.size() + cl.mouseWheelCommands.size() + cl.mouseMoveCommands.size() + cl.fieldCommands.size() + cl.other.size() + cl.printCommands.size();
-			for (int ii = 0; ii < i; ii++) cl.commands.add(new Command(Commands.none, 5, i));
+			for (int ii = 0; ii < i; ii++) cl.commands.add(new Command(5, i));
 			for (MoveCommand cmd : cl.mouseMoveCommands) cl.commands.set(cmd.place, cmd);
 			cl.mouseMoveCommands = null;
 			for (WheelCommand cmd : cl.mouseWheelCommands) cl.commands.set(cmd.place, cmd);
@@ -152,37 +153,7 @@ public class Program {
 			cl.fieldCommands = new ArrayList<>();
 			cl.printCommands = new ArrayList<>();
 			cl.other = new ArrayList<>();
-			for (Command cmd : myClass.commands) {
-				switch (cmd.commandName) {
-					case mouseMove -> {
-						cl.mouseMoveCommands.add((MoveCommand) cmd);
-					}
-					case mouseClick -> {
-						cl.mouseClickCommands.add((ClickCommand) cmd);
-					}
-					case mouseWheel -> {
-						cl.mouseWheelCommands.add((WheelCommand) cmd);
-					}
-					case keyBoard -> {
-						cl.textCommands.add((TextCommand) cmd);
-					}
-					case field -> {
-						cl.fieldCommands.add((FieldCommand) cmd);
-					}
-					case customIf -> {
-						cl.ifCommands.add((IfCommand) cmd);
-					}
-					case customFor -> {
-						cl.forCommands.add((ForCommand) cmd);
-					}
-					case breakFor -> {
-						cl.other.add(cmd);
-					}
-					case none -> {
-					}
-					case print -> cl.printCommands.add((PrintCommand) cmd);
-				}
-			}
+			for (Command cmd : myClass.commands) cmd.addToCommandList(cl);
 			save.classes.add(cl);
 		}
 		File file = new File(program.filePath + program.fileName);

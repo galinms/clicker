@@ -3,7 +3,9 @@ package pixel.pixels.data.commands.custom;
 import pixel.pixels.Main;
 import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.Command;
-import pixel.pixels.data.commands.Commands;
+
+import javax.swing.*;
+import java.awt.*;
 
 public class FieldCommand extends Command {
 	
@@ -18,7 +20,7 @@ public class FieldCommand extends Command {
 	
 	public FieldCommand(String fieldName, int value, int mode, String field, int place, long delay) {
 		
-		super(Commands.field, place, delay);
+		super(place, delay);
 		this.fieldName = fieldName;
 		this.intValue = value;
 		isNum = true;
@@ -28,7 +30,7 @@ public class FieldCommand extends Command {
 	}
 	public FieldCommand(String fieldName, boolean value, String field, int place, long delay) {
 		
-		super(Commands.field, place, delay);
+		super(place, delay);
 		this.fieldName = fieldName;
 		this.boolValue = value;
 		isNum = false;
@@ -38,7 +40,34 @@ public class FieldCommand extends Command {
 	}
 	
 	@Override
-	public void run(Program.MyClass myClass, Program program) {
+	public void gui(JPanel panel) {
+		panel.setLayout(new GridLayout(2, 2));
+		panel.add(new JLabel("Изменение переменной"));
+		panel.add(new JLabel("Имя переменной: " + fieldName));
+		panel.add(new JLabel("Действие: " + switch (mode) {
+			case 0 -> "Установить";
+			case 1 -> "Добавить";
+			case 2 -> "Вычесть";
+			case 3 -> "Умножить";
+			case 4 -> "Разделить";
+			default -> "";
+		}));
+		String value = isNum ? String.valueOf(intValue) : String.valueOf(boolValue);
+		panel.add(new JLabel("Значение: " + (field.isEmpty() ? value : "переменная \"" + field + '"')));
+	}
+	
+	@Override
+	public void addToCommandList(Program.MyClass myClass) {
+		myClass.fieldCommands.add(this);
+	}
+	
+	@Override
+	public void changeElement() {
+		Main.m.popup.changeField.setVisible(this);
+	}
+	
+	@Override
+	public void run(Program program) {
 		Program.Field f = null, f1 = null;
 		for (Program.Field f2 : Main.m.popup.program.runFields) {
 			if (f == null && f2.name.equals(fieldName)) {

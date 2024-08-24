@@ -3,19 +3,35 @@ package pixel.pixels.data.commands;
 import pixel.pixels.Main;
 import pixel.pixels.data.Program;
 
+import javax.swing.*;
+import java.awt.*;
+import java.util.logging.Level;
+
 public class PrintCommand extends Command {
 	
-	public String field;
+	public String text;
 	
 	public PrintCommand(String field, int place, long delay) {
-		super(Commands.print, place, delay);
-		this.field = field;
+		super(place, delay);
+		this.text = field;
 	}
 	
 	@Override
-	public void run(Program.MyClass myClass, Program program) {
-		for (var f : Main.m.popup.program.runFields) if (f.name.equals(field)) {
-			System.out.println(f);
+	public void gui(JPanel panel) {
+		panel.setLayout(new GridLayout(2, 1));
+		panel.add(new JLabel("print"));
+		panel.add(new JLabel(text));
+	}
+	
+	@Override
+	public void addToCommandList(Program.MyClass myClass) {
+		myClass.printCommands.add(this);
+	}
+	
+	@Override
+	public void run(Program program) {
+		for (var f : Main.m.popup.program.runFields) if (f.name.equals(text)) {
+			logger.log(Level.INFO, "{0}", f);
 			break;
 		}
 	}

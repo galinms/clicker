@@ -9,19 +9,14 @@ import pixel.pixels.data.Program;
 import pixel.pixels.data.Program.MyClass;
 import pixel.pixels.data.Recent;
 import pixel.pixels.data.commands.Command;
-import pixel.pixels.data.commands.PrintCommand;
-import pixel.pixels.data.commands.TextCommand;
-import pixel.pixels.data.commands.custom.FieldCommand;
-import pixel.pixels.data.commands.custom.ForCommand;
-import pixel.pixels.data.commands.custom.IfCommand;
-import pixel.pixels.data.commands.mouse.ClickCommand;
-import pixel.pixels.data.commands.mouse.MoveCommand;
-import pixel.pixels.data.commands.mouse.WheelCommand;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
-import java.awt.event.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.KeyListener;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 import java.io.File;
 import java.io.IOException;
 
@@ -156,7 +151,7 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 		menu3.add(addEl);
 		JMenuItem changeEl = new JMenuItem("Изменить");
 		changeEl.addActionListener(e -> {
-			if (pressed != -1) changeElement(function.commands.get(pressed));
+			if (pressed != -1) function.commands.get(pressed).changeElement();
 		});
 		menu3.add(changeEl);
 		JMenuItem deleteEl = new JMenuItem("Удалить");
@@ -265,7 +260,7 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 				mainPanel.getComponent(pressed).setBackground(new Color(91, 165, 190));
 			}
 		}
-		else if (str.equals("Enter") && pressed != -1) changeElement(function.commands.get(pressed));
+		else if (str.equals("Enter") && pressed != -1) function.commands.get(pressed).changeElement();
 	}
 	
 	public void nativeKeyReleased(NativeKeyEvent e) {
@@ -359,141 +354,27 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 		int i = 0;
 		for (Command command : function.commands) {
 			JPanel p = new JPanel();
-			switch (command.commandName) {
-				case mouseMove -> {
-					MoveCommand cmd = (MoveCommand) command;
-					p.setLayout(new GridLayout(2, 2));
-					JLabel l1 = new JLabel("Движение мышью");
-					JLabel l2 = new JLabel("Скорость движения: " + cmd.speed);
-					JLabel l3 = new JLabel("Задержка: " + cmd.delay);
-					JLabel l4 = new JLabel("Мышь: " + (cmd.mouse.mode == ClickCommand.Mode.click ? "без зажатия" : cmd.mouse.button == 0 ? "лкм" : cmd.mouse.button == 1 ? "скм" : "пкм"));
-					p.add(l1);
-					p.add(l3);
-					p.add(l2);
-					p.add(l4);
-				}
-				case mouseClick -> {
-					ClickCommand cmd = (ClickCommand) command;
-					p.setLayout(new GridLayout(2, 2));
-					JLabel l1 = new JLabel("Клик мышью");
-					String g = "Пкм";
-					if (cmd.button == 0) g = "Лкм";
-					else if (cmd.button == 1) g = "Скм";
-					JLabel l2 = new JLabel("Клавиша: " + g);
-					JLabel l3 = new JLabel("Задержка: " + cmd.delay);
-					JLabel l4 = new JLabel("Время нажатия: " + cmd.clickDelay);
-					p.add(l1);
-					p.add(l3);
-					p.add(l2);
-					p.add(l4);
-				}
-				case mouseWheel -> {
-					WheelCommand cmd = (WheelCommand) command;
-					int i2 = cmd.wheelCount;
-					String direction = "вниз";
-					if (i2 < 0) {
-						i2 *= -1;
-						direction = "вверх";
-					}
-					p.setLayout(new GridLayout(2, 2));
-					JLabel l1 = new JLabel("Кручение колёсика");
-					JLabel l2 = new JLabel("Насколько повернуть: " + i2);
-					JLabel l3 = new JLabel("Поворот: " + direction);
-					JLabel l4 = new JLabel("Задержка: " + cmd.delay);
-					p.add(l1);
-					p.add(l3);
-					p.add(l2);
-					p.add(l4);
-				}
-				case keyBoard -> {
-					TextCommand cmd = (TextCommand) command;
-					p.setLayout(new GridLayout(2, 2));
-					JLabel l1 = new JLabel("Написать текст");
-					JLabel l2 = new JLabel("Текст: \"" + cmd.text + "\"");
-					JLabel l3 = new JLabel("Задержка: " + cmd.delay);
-					p.add(l1);
-					p.add(l3);
-					p.add(l2);
-				}
-				case field -> {
-					FieldCommand cmd = (FieldCommand) command;
-					p.setLayout(new GridLayout(2, 2));
-					p.add(new JLabel("Изменение переменной"));
-					p.add(new JLabel("Имя переменной: " + cmd.fieldName));
-					p.add(new JLabel("Действие: " + switch (cmd.mode) {
-						case 0 -> "Установить";
-						case 1 -> "Добавить";
-						case 2 -> "Вычесть";
-						case 3 -> "Умножить";
-						case 4 -> "Разделить";
-						default -> "";
-					}));
-					String value = cmd.isNum ? String.valueOf(cmd.intValue) : String.valueOf(cmd.boolValue);
-					p.add(new JLabel("Значение: " + (cmd.field.isEmpty() ? value : "переменная \"" + cmd.field + '"')));
-				}
-				case customIf -> {
-					IfCommand cmd = (IfCommand) command;
-					p.setLayout(new GridLayout(2, 2));
-					JLabel l1 = new JLabel("Проверка");
-					JLabel l2 = new JLabel(cmd.condition.left + cmd.condition.middle + cmd.condition.right);
-					JLabel l3 = new JLabel("Функция: " + cmd.programName);
-					JLabel l4 = new JLabel("Задержка перед: " + cmd.delay);
-					p.add(l1);
-					p.add(l2);
-					p.add(l3);
-					p.add(l4);
-				}
-				case customFor -> {
-					var cmd = (ForCommand) command;
-					p.setLayout(new GridLayout(2, 2));
-					JLabel l1 = new JLabel("Цикл");
-					JLabel l2 = new JLabel("Количество итераций: " + cmd.condition.left);
-					JLabel l3 = new JLabel("Функция: " + cmd.programName);
-					JLabel l4 = new JLabel("Задержка перед: " + cmd.delay);
-					p.add(l1);
-					p.add(l2);
-					p.add(l3);
-					p.add(l4);
-				}
-				case breakFor -> {
-					p.setLayout(new GridLayout(1, 1));
-					p.add(new JLabel("Прервать выполнение цикла"));
-				}
-				case none -> {
-				}
-				case print -> {
-					var cmd = (PrintCommand) command;
-					p.setLayout(new GridLayout(2, 1));
-					p.add(new JLabel("print"));
-					p.add(new JLabel(cmd.field));
-				}
-			}
+			command.gui(p);
 			int finalI = i;
-			p.addMouseListener(new MouseListener() {
-				@Override
-				public void mousePressed(MouseEvent e) {
-					if (pressed != -1) mainPanel.getComponent(pressed).setBackground(new Color(255, 255, 255));
-					if (pressed != finalI) {
-						p.setBackground(new Color(91, 165, 190));
-						pressed = finalI;
-					}
-					else {
-						p.setBackground(new Color(136, 208, 229));
-						pressed = -1;
-					}
+			p.addMouseListener(new MouseListener().addMousePressedListeners(e -> {
+				if (pressed != -1) mainPanel.getComponent(pressed).setBackground(new Color(255, 255, 255));
+				if (pressed != finalI) {
+					p.setBackground(new Color(91, 165, 190));
+					pressed = finalI;
 				}
-				
-				@Override
-				public void mouseEntered(MouseEvent e) {
-					selected = finalI;
-					if (pressed != finalI) p.setBackground(new Color(136, 208, 229));
+				else {
+					p.setBackground(new Color(136, 208, 229));
+					pressed = -1;
 				}
-				
-				@Override
-				public void mouseExited(MouseEvent e) {
-					if (finalI != pressed) p.setBackground(new Color(255, 255, 255));
-				}
-			});
+				return true;
+			}).addMouseEnteredListeners(e -> {
+				selected = finalI;
+				if (pressed != finalI) p.setBackground(new Color(136, 208, 229));
+				return true;
+			}).addMouseExitedListeners(e -> {
+				if (finalI != pressed) p.setBackground(new Color(255, 255, 255));
+				return true;
+			}));
 			p.setBackground(new Color(255, 255, 255));
 			mainPanel.add(p);
 			i++;
@@ -507,33 +388,17 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 		for (MyClass cl : program.classes) {
 			JPanel p = new JPanel();
 			JLabel but = new JLabel(cl.name);
-			p.addMouseListener(new MouseListener() {
-				@Override
-				public void mouseClicked(MouseEvent e) {
-					function = cl;
-					updateList();
-				}
-				
-				@Override
-				public void mousePressed(MouseEvent e) {
-				
-				}
-				
-				@Override
-				public void mouseReleased(MouseEvent e) {
-				
-				}
-				
-				@Override
-				public void mouseEntered(MouseEvent e) {
-					p.setBackground(new Color(136, 208, 229));
-				}
-				
-				@Override
-				public void mouseExited(MouseEvent e) {
-					p.setBackground(new Color(255, 255, 255));
-				}
-			});
+			p.addMouseListener(new MouseListener().addMouseClickedListeners(e -> {
+				function = cl;
+				updateList();
+				return true;
+			}).addMouseEnteredListeners(e -> {
+				p.setBackground(new Color(136, 208, 229));
+				return true;
+			}).addMouseExitedListeners(e -> {
+				p.setBackground(new Color(255, 255, 255));
+				return true;
+			}));
 			p.add(but);
 			secondPanel.add(p);
 		}
@@ -543,19 +408,5 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 		function.commands.remove(element);
 		updateList();
 	}
-	
-	private void changeElement(Command element) {
-		switch (element.commandName) {
-			case mouseMove -> mouseMove.setVisible((MoveCommand) element);
-			case mouseClick -> mouseClick.setVisible((ClickCommand) element);
-			case mouseWheel -> mouseWheel.setVisible((WheelCommand) element);
-			case keyBoard -> keyBoard.setVisible((TextCommand) element);
-			case field -> changeField.setVisible((FieldCommand) element);
-			case customIf -> ifElement.setVisible((IfCommand) element);
-			case customFor -> forElement.setVisible((ForCommand) element);
-			case breakFor, none, print -> throw new RuntimeException("не сделал");
-		}
-	}
-	
 	
 }

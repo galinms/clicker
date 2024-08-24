@@ -1,18 +1,40 @@
 package pixel.pixels.data.commands;
 
+import pixel.pixels.Main;
 import pixel.pixels.data.Program;
+
+import javax.swing.*;
+import java.awt.*;
 
 public class TextCommand extends Command {
 	
 	public String text;
 	
 	public TextCommand(String text, int place, long delay) {
-		super(Commands.keyBoard, place, delay);
+		super(place, delay);
 		this.text = text;
 	}
 	
 	@Override
-	public void run(Program.MyClass myClass, Program program) {
+	public void gui(JPanel panel) {
+		panel.setLayout(new GridLayout(2, 2));
+		panel.add(new JLabel("Написать текст"));
+		panel.add(new JLabel("Текст: \"" + text + "\""));
+		panel.add(new JLabel("Задержка: " + delay));
+	}
+	
+	@Override
+	public void addToCommandList(Program.MyClass myClass) {
+		myClass.textCommands.add(this);
+	}
+	
+	@Override
+	public void changeElement() {
+		Main.m.popup.keyBoard.setVisible(this);
+	}
+	
+	@Override
+	public void run(Program program) {
 		for (String s : text.split("~~~")) {
 			if (s.contains("~~")) {
 				String[] s2 = s.split("~~");

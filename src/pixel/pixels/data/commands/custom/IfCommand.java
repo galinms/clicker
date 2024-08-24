@@ -1,10 +1,11 @@
 package pixel.pixels.data.commands.custom;
 
+import pixel.pixels.Main;
 import pixel.pixels.StartProgram;
 import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.Command;
-import pixel.pixels.data.commands.Commands;
 
+import javax.swing.*;
 import java.awt.*;
 
 public class IfCommand extends Command {
@@ -13,13 +14,32 @@ public class IfCommand extends Command {
 	public String programName;
 	
 	public IfCommand(Condition condition, String programName, int place, long delay) {
-		super(Commands.customIf, place, delay);
+		super(place, delay);
 		this.condition = condition;
 		this.programName = programName;
 	}
 	
 	@Override
-	public void run(Program.MyClass myClass, Program program) {
+	public void gui(JPanel panel) {
+		panel.setLayout(new GridLayout(2, 2));
+		panel.add(new JLabel("Проверка"));
+		panel.add(new JLabel(condition.left + condition.middle + condition.right));
+		panel.add(new JLabel("Функция: " + programName));
+		panel.add(new JLabel("Задержка перед: " + delay));
+	}
+	
+	@Override
+	public void addToCommandList(Program.MyClass myClass) {
+		myClass.ifCommands.add(this);
+	}
+	
+	@Override
+	public void changeElement() {
+		Main.m.popup.ifElement.setVisible(this);
+	}
+	
+	@Override
+	public void run(Program program) {
 		try {
 			doRun(program);
 		} catch (AWTException e) {

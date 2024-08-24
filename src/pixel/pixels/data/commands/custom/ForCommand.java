@@ -1,10 +1,11 @@
 package pixel.pixels.data.commands.custom;
 
+import pixel.pixels.Main;
 import pixel.pixels.StartProgram;
 import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.Command;
-import pixel.pixels.data.commands.Commands;
 
+import javax.swing.*;
 import java.awt.*;
 
 import static pixel.pixels.StartProgram.breakFor;
@@ -15,13 +16,32 @@ public class ForCommand extends Command {
 	public String programName;
 	
 	public ForCommand(Condition condition, String programName, int place, long delay) {
-		super(Commands.customFor, place, delay);
+		super(place, delay);
 		this.condition = condition;
 		this.programName = programName;
 	}
 	
 	@Override
-	public void run(Program.MyClass myClass, Program program) {
+	public void gui(JPanel panel) {
+		panel.setLayout(new GridLayout(2, 2));
+		panel.add(new JLabel("Цикл"));
+		panel.add(new JLabel("Количество итераций: " + condition.left));
+		panel.add(new JLabel("Функция: " + programName));
+		panel.add(new JLabel("Задержка перед: " + delay));
+	}
+	
+	@Override
+	public void addToCommandList(Program.MyClass myClass) {
+		myClass.forCommands.add(this);
+	}
+	
+	@Override
+	public void changeElement() {
+		Main.m.popup.forElement.setVisible(this);
+	}
+	
+	@Override
+	public void run(Program program) {
 		try {
 			doRun(program);
 		} catch (AWTException e) {
