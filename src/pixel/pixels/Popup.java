@@ -339,9 +339,9 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 				function = cl;
 				if (!temp) {
 					Recent rc = Recent.read();
-					Recent.File file = new Recent.File(filePath, fileName);
-					for (Recent.File file1 : rc.files) if (file.equals(file1)) return;
-					rc.files.add(file);
+					Recent.RecentFile recentFile = new Recent.RecentFile(filePath, fileName);
+					for (Recent.RecentFile recentFile1 : rc.recentFiles) if (recentFile.equals(recentFile1)) return;
+					rc.recentFiles.add(recentFile);
 					Recent.write(rc);
 				}
 				return;

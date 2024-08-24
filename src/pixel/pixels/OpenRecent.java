@@ -22,7 +22,7 @@ public class OpenRecent extends JFrame implements KeyListener {
 	private JPanel panel;
 	private JButton b2;
 	
-	List<Recent.File> list = new ArrayList<>();
+	List<Recent.RecentFile> list = new ArrayList<>();
 	int selected = -1;
 	int pressed = -1;
 	
@@ -65,18 +65,18 @@ public class OpenRecent extends JFrame implements KeyListener {
 		selected = -1;
 		Recent recent = Recent.read();
 		Recent recent1 = new Recent();
-		recent1.files = new ArrayList<>();
+		recent1.recentFiles = new ArrayList<>();
 		panel.removeAll();
 		panel.updateUI();
-		panel.setLayout(new GridLayout(recent.files.size(), 1));
+		panel.setLayout(new GridLayout(recent.recentFiles.size(), 1));
 		int i = 0;
-		for (Recent.File file : recent.files) {
-			File f = new File(file.filePath + file.fileName);
+		for (Recent.RecentFile recentFile : recent.recentFiles) {
+			File f = new File(recentFile.filePath + recentFile.fileName);
 			if (!f.exists()) continue;
-			recent1.files.add(file);
+			recent1.recentFiles.add(recentFile);
 			JPanel pan = new JPanel();
-			pan.setName(file.filePath + file.fileName);
-			pan.add(new JLabel(file.filePath + file.fileName));
+			pan.setName(recentFile.filePath + recentFile.fileName);
+			pan.add(new JLabel(recentFile.filePath + recentFile.fileName));
 			int finalI = i;
 			pan.addMouseListener(new MouseListener() {
 				@Override
@@ -116,7 +116,7 @@ public class OpenRecent extends JFrame implements KeyListener {
 			i++;
 		}
 		Recent.write(recent1);
-		list = recent1.files;
+		list = recent1.recentFiles;
 	}
 	
 	@Override
