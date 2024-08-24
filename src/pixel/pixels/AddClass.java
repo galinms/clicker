@@ -1,6 +1,6 @@
 package pixel.pixels;
 
-import pixel.pixels.datas.Program;
+import pixel.pixels.data.Program;
 
 import javax.swing.*;
 import java.awt.event.KeyEvent;
