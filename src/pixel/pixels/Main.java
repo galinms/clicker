@@ -1,19 +1,15 @@
 package pixel.pixels;
 
-import com.github.kwhat.jnativehook.NativeHookException;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.MouseEvent;
 import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.nio.file.FileSystemException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Objects;
-import java.util.Scanner;
 
 public class Main extends JFrame {
 	
@@ -22,7 +18,7 @@ public class Main extends JFrame {
 	
 	public static final Main m = new Main();
 	
-	final File[] roots = File.listRoots(); // 234
+	final File[] roots = File.listRoots();
 	static int i = 0;
 	static File dir;
 	static File copyFile;
@@ -30,7 +26,6 @@ public class Main extends JFrame {
 	private JPanel mainPanel;
 	private JButton b5;
 	private JTextField l;
-	private static final int mode = 2;
 	
 	public Popup popup;
 	
@@ -214,23 +209,8 @@ public class Main extends JFrame {
 		updateDir();
 	}
 	
-	public static void main(String[] args) throws IOException, NativeHookException, URISyntaxException {
-		if (mode == 0) {
-			Scanner sc = new Scanner(System.in);
-			String s = sc.next();
-			if (s.equals("1")) m.setVisible(true);
-			else {
-				m.popup = new Popup();
-				m.popup.setVisible(true);
-			}
-		}
-		else if (mode == 1) {
-			m.setVisible(true);
-		}
-		else if (mode == 2) {
-			m.popup = new Popup();
-			m.popup.setVisible(true);
-		}
+	public static void main(String[] args) {
+		m.setVisible(true);
 	}
 	
 	public String getFileExt(File file) {
