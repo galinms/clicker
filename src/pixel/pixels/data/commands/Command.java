@@ -1,7 +1,8 @@
 package pixel.pixels.data.commands;
 
 import com.myCompany.name.Robot;
-import pixel.pixels.data.Program;
+import pixel.pixels.data.program.MyClass;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.awt.*;
@@ -34,7 +35,7 @@ public class Command {
 	
 	public void gui(JPanel panel) {}
 	
-	public void addToCommandList(Program.MyClass myClass) {}
+	public void addToCommandList(MyClass myClass) {}
 	public void changeElement() {}
 	
 	protected boolean isInt(String s) {

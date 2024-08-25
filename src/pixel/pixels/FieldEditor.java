@@ -1,6 +1,6 @@
 package pixel.pixels;
 
-import pixel.pixels.data.Program;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.awt.*;
@@ -43,7 +43,7 @@ public class FieldEditor extends JFrame implements KeyListener {
 		change.setEnabled(false);
 		delete.setEnabled(false);
 		int i = 0;
-		for (Program.Field field : Main.m.popup.program.fields) {
+		for (var field : Main.m.popup.program.fields) {
 			JPanel p = new JPanel();
 			p.add(new JLabel("Имя: " + field.name));
 			p.add(new JLabel("Тип: " + (field.isNum ? "числовая" : "логическая")));

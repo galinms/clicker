@@ -1,6 +1,6 @@
 package pixel.pixels;
 
-import pixel.pixels.data.Program;
+import pixel.pixels.data.program.Field;
 
 import javax.swing.*;
 import java.awt.event.KeyEvent;
@@ -15,7 +15,7 @@ public class AddField extends JFrame {
 	private JButton save;
 	private JComboBox<String> value1;
 	
-	private Program.Field element = null;
+	private Field element = null;
 	
 	private boolean isCorrectName = false;
 	
@@ -49,7 +49,7 @@ public class AddField extends JFrame {
 			@Override
 			public void keyReleased(KeyEvent e) {
 				isCorrectName = !name.getText().isEmpty() && !badSymbols.contains(name.getText().split("")[0]);
-				if (isCorrectName) for (Program.Field field : Main.m.popup.program.fields) if (field.name.equals(name.getText())) {
+				if (isCorrectName) for (var field : Main.m.popup.program.fields) if (field.name.equals(name.getText())) {
 					isCorrectName = false;
 					break;
 				}
@@ -58,7 +58,7 @@ public class AddField extends JFrame {
 		});
 		save.addActionListener(e -> {
 			if (element == null) {
-				Main.m.popup.program.fields.add(new Program.Field(name.getText(), (Integer) value.getValue(), value1.getSelectedIndex() == 0, type.getSelectedIndex() == 0));
+				Main.m.popup.program.fields.add(new Field(name.getText(), (Integer) value.getValue(), value1.getSelectedIndex() == 0, type.getSelectedIndex() == 0));
 			}
 			else {
 				element.intValue = (int) value.getValue();
@@ -83,7 +83,7 @@ public class AddField extends JFrame {
 		super.setVisible(b);
 	}
 	
-	public void setVisible(Program.Field field) {
+	public void setVisible(Field field) {
 		type.setSelectedIndex(field.isNum ? 0 : 1);
 		value.setValue(field.intValue);
 		value1.setSelectedIndex(field.boolValue ? 0 : 1);

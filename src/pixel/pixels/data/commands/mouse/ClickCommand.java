@@ -1,8 +1,9 @@
 package pixel.pixels.data.commands.mouse;
 
 import pixel.pixels.Main;
-import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.Command;
+import pixel.pixels.data.program.MyClass;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.awt.*;
@@ -35,7 +36,7 @@ public class ClickCommand extends Command {
 	}
 	
 	@Override
-	public void addToCommandList(Program.MyClass myClass) {
+	public void addToCommandList(MyClass myClass) {
 		myClass.mouseClickCommands.add(this);
 	}
 	

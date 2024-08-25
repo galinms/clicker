@@ -5,10 +5,10 @@ import com.github.kwhat.jnativehook.GlobalScreen;
 import com.github.kwhat.jnativehook.NativeHookException;
 import com.github.kwhat.jnativehook.keyboard.NativeKeyEvent;
 import com.github.kwhat.jnativehook.keyboard.NativeKeyListener;
-import pixel.pixels.data.Program;
-import pixel.pixels.data.Program.MyClass;
 import pixel.pixels.data.Recent;
 import pixel.pixels.data.commands.Command;
+import pixel.pixels.data.program.MyClass;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;

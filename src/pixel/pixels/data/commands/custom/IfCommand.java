@@ -2,8 +2,9 @@ package pixel.pixels.data.commands.custom;
 
 import pixel.pixels.Main;
 import pixel.pixels.StartProgram;
-import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.Command;
+import pixel.pixels.data.program.MyClass;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.awt.*;
@@ -29,7 +30,7 @@ public class IfCommand extends Command {
 	}
 	
 	@Override
-	public void addToCommandList(Program.MyClass myClass) {
+	public void addToCommandList(MyClass myClass) {
 		myClass.ifCommands.add(this);
 	}
 	
@@ -48,8 +49,8 @@ public class IfCommand extends Command {
 	}
 	
 	private void doRun(Program program) throws AWTException {
-		Program.MyClass cl = null;
-		for (Program.MyClass cl1 : program.classes)
+		MyClass cl = null;
+		for (var cl1 : program.classes)
 			if (programName.equals(cl1.name)) {
 				cl = cl1;
 				break;
@@ -57,7 +58,7 @@ public class IfCommand extends Command {
 		if (cl == null) throw new IllegalArgumentException();
 		if (condition.right.isEmpty() && condition.middle.isEmpty()) {
 			if (condition.left.equals("true") || condition.left.equals("1")) new StartProgram(cl, program).start();
-			Program.Field f = program.getField(condition.left);
+			var f = program.getField(condition.left);
 			if (!f.isNum && f.boolValue) new StartProgram(cl, program).start();
 		}
 		else {

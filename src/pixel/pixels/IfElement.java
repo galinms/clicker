@@ -1,8 +1,9 @@
 package pixel.pixels;
 
-import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.custom.Condition;
 import pixel.pixels.data.commands.custom.IfCommand;
+import pixel.pixels.data.program.Field;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -22,7 +23,7 @@ public class IfElement extends JFrame {
 	
 	private IfCommand element = null;
 	
-	private Program.Field field = null;
+	private Field field = null;
 	
 	public IfElement() {
 		super("Мастер по условиям");
@@ -36,7 +37,7 @@ public class IfElement extends JFrame {
 			comboBox.setEnabled(b);
 			field = null;
 			if (b) {
-				for (Program.Field f : Main.m.popup.program.fields)
+				for (var f : Main.m.popup.program.fields)
 					if (f.name.equals(field1.getItemAt(field1.getSelectedIndex()))) {
 						field = f;
 						break;
@@ -109,7 +110,7 @@ public class IfElement extends JFrame {
 	private void updateFieldList() {
 		List<String> list = new ArrayList<>();
 		list.add("");
-		for (Program.Field f : Main.m.popup.program.fields) list.add(f.name);
+		for (var f : Main.m.popup.program.fields) list.add(f.name);
 		field1.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 		field1.setSelectedIndex(0);
 	}
@@ -117,7 +118,7 @@ public class IfElement extends JFrame {
 	private void updateFieldList2() {
 		List<String> list = new ArrayList<>();
 		list.add("");
-		for (Program.Field f : Main.m.popup.program.fields)
+		for (var f : Main.m.popup.program.fields)
 			if (!f.name.equals(field1.getItemAt(field1.getSelectedIndex())) && f.isNum == field.isNum) list.add(f.name);
 		field2.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 	}
@@ -140,7 +141,7 @@ public class IfElement extends JFrame {
 		save.setEnabled(false);
 		
 		List<String> list = new ArrayList<>();
-		for (Program.MyClass c : Main.m.popup.program.classes)
+		for (var c : Main.m.popup.program.classes)
 			if (!c.name.equals(Main.m.popup.function.name)) list.add(c.name);
 		clazz.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 		clazz.setEnabled(true);
@@ -164,7 +165,7 @@ public class IfElement extends JFrame {
 				break;
 			}
 		
-		for (Program.Field f : Main.m.popup.program.fields)
+		for (var f : Main.m.popup.program.fields)
 			if (f.name.equals(field1.getItemAt(field1.getSelectedIndex()))) {
 				field = f;
 				break;

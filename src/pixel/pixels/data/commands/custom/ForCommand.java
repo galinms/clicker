@@ -2,8 +2,9 @@ package pixel.pixels.data.commands.custom;
 
 import pixel.pixels.Main;
 import pixel.pixels.StartProgram;
-import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.Command;
+import pixel.pixels.data.program.MyClass;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.awt.*;
@@ -31,7 +32,7 @@ public class ForCommand extends Command {
 	}
 	
 	@Override
-	public void addToCommandList(Program.MyClass myClass) {
+	public void addToCommandList(MyClass myClass) {
 		myClass.forCommands.add(this);
 	}
 	
@@ -50,8 +51,8 @@ public class ForCommand extends Command {
 	}
 	
 	public void doRun(Program program) throws AWTException {
-		Program.MyClass cl = null;
-		for (Program.MyClass cl1 : program.classes)
+		MyClass cl = null;
+		for (var cl1 : program.classes)
 			if (programName.equals(cl1.name)) {
 				cl = cl1;
 				break;

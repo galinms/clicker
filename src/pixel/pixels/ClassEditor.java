@@ -1,6 +1,6 @@
 package pixel.pixels;
 
-import pixel.pixels.data.Program;
+import pixel.pixels.data.program.MyClass;
 
 import javax.swing.*;
 import java.awt.*;
@@ -46,7 +46,7 @@ public class ClassEditor extends JFrame implements KeyListener {
 		pane.updateUI();
 		pane.setLayout(new GridLayout(Main.m.popup.program.classes.isEmpty() ? 1 : Main.m.popup.program.classes.size(), 1));
 		int count = 0;
-		for (Program.MyClass clazz : Main.m.popup.program.classes) {
+		for (var clazz : Main.m.popup.program.classes) {
 			JPanel p = new JPanel();
 			p.add(new JLabel(clazz.name));
 			int i = count;

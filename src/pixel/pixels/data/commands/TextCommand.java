@@ -1,7 +1,8 @@
 package pixel.pixels.data.commands;
 
 import pixel.pixels.Main;
-import pixel.pixels.data.Program;
+import pixel.pixels.data.program.MyClass;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.awt.*;
@@ -24,7 +25,7 @@ public class TextCommand extends Command {
 	}
 	
 	@Override
-	public void addToCommandList(Program.MyClass myClass) {
+	public void addToCommandList(MyClass myClass) {
 		myClass.textCommands.add(this);
 	}
 	

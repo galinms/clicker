@@ -1,8 +1,8 @@
 package pixel.pixels;
 
-import pixel.pixels.data.Program;
-import pixel.pixels.data.Program.MyClass;
 import pixel.pixels.data.commands.Command;
+import pixel.pixels.data.program.MyClass;
+import pixel.pixels.data.program.Program;
 
 import java.awt.*;
 import java.util.logging.Level;

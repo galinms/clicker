@@ -1,6 +1,6 @@
 package pixel.pixels;
 
-import pixel.pixels.data.Program;
+import pixel.pixels.data.program.MyClass;
 
 import javax.swing.*;
 import java.awt.event.KeyEvent;
@@ -14,7 +14,7 @@ public class AddClass extends JFrame {
 	private JButton save;
 	private JTextField name;
 	
-	private Program.MyClass element = null;
+	private MyClass element = null;
 	
 	public AddClass() {
 		super("Мастер по классам");
@@ -35,7 +35,7 @@ public class AddClass extends JFrame {
 			@Override
 			public void keyReleased(KeyEvent e) {
 				boolean b = !name.getText().isEmpty() && !badSymbols.contains(name.getText().split("")[0]);
-				if (b) for (Program.MyClass clazz : Main.m.popup.program.classes) if (clazz.name.equals(name.getText())) {
+				if (b) for (MyClass clazz : Main.m.popup.program.classes) if (clazz.name.equals(name.getText())) {
 					b = false;
 					break;
 				}
@@ -44,7 +44,7 @@ public class AddClass extends JFrame {
 		});
 		save.addActionListener(e -> {
 			if (element == null) {
-				Program.MyClass clazz = new Program.MyClass(name.getText(), thread.isSelected());
+				MyClass clazz = new MyClass(name.getText(), thread.isSelected());
 				clazz.breakForCommands = new ArrayList<>();
 				clazz.commands = new ArrayList<>();
 				clazz.textCommands = new ArrayList<>();
@@ -75,7 +75,7 @@ public class AddClass extends JFrame {
 		super.setVisible(b);
 	}
 	
-	public void setVisible(Program.MyClass element) {
+	public void setVisible(MyClass element) {
 		thread.setSelected(element.thread);
 		name.setText(element.name);
 		name.setEnabled(false);

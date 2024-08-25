@@ -1,6 +1,6 @@
 package pixel.pixels;
 
-import pixel.pixels.data.Program;
+import pixel.pixels.data.program.Program;
 import pixel.pixels.data.commands.custom.Condition;
 import pixel.pixels.data.commands.custom.ForCommand;
 
@@ -43,7 +43,7 @@ public class ForElement extends JFrame {
 	private void updateClassBox() {
 		List<String> list = new ArrayList<>();
 		list.add("");
-		for (Program.MyClass c : Main.m.popup.program.classes)
+		for (var c : Main.m.popup.program.classes)
 			if (!c.name.equals(Main.m.popup.function.name)) list.add(c.name);
 		clazz.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 		clazz.setSelectedIndex(0);

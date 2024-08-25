@@ -1,8 +1,10 @@
 package pixel.pixels.data.commands.custom;
 
 import pixel.pixels.Main;
-import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.Command;
+import pixel.pixels.data.program.Field;
+import pixel.pixels.data.program.MyClass;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.awt.*;
@@ -57,7 +59,7 @@ public class FieldCommand extends Command {
 	}
 	
 	@Override
-	public void addToCommandList(Program.MyClass myClass) {
+	public void addToCommandList(MyClass myClass) {
 		myClass.fieldCommands.add(this);
 	}
 	
@@ -68,8 +70,8 @@ public class FieldCommand extends Command {
 	
 	@Override
 	public void run(Program program) {
-		Program.Field f = null, f1 = null;
-		for (Program.Field f2 : Main.m.popup.program.runFields) {
+		Field f = null, f1 = null;
+		for (var f2 : Main.m.popup.program.runFields) {
 			if (f == null && f2.name.equals(fieldName)) {
 				f = f2;
 			}

@@ -1,7 +1,8 @@
 package pixel.pixels;
 
-import pixel.pixels.data.Program;
 import pixel.pixels.data.commands.custom.FieldCommand;
+import pixel.pixels.data.program.Field;
+import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -21,7 +22,7 @@ public class ChangeField extends JFrame {
 	private JButton save;
 	private JSpinner delay;
 	
-	private Program.Field field = null;
+	private Field field = null;
 	
 	private FieldCommand element = null;
 	
@@ -33,7 +34,7 @@ public class ChangeField extends JFrame {
 		fieldName.addActionListener(e -> {
 			if (((String) Objects.requireNonNull(fieldName.getSelectedItem())).isEmpty()) return;
 			field = null;
-			for (Program.Field f1 : Main.m.popup.program.fields) if (f1.name.equals(fieldName.getSelectedItem())) {
+			for (var f1 : Main.m.popup.program.fields) if (f1.name.equals(fieldName.getSelectedItem())) {
 				field = f1;
 				break;
 			}
@@ -139,7 +140,7 @@ public class ChangeField extends JFrame {
 		}
 		else {
 			list.add("");
-			for (Program.Field f : Main.m.popup.program.fields) if (!f.name.equals(fieldName.getSelectedItem()) && f.isNum==field.isNum) list.add(f.name);
+			for (var f : Main.m.popup.program.fields) if (!f.name.equals(fieldName.getSelectedItem()) && f.isNum==field.isNum) list.add(f.name);
 		}
 		valueBool.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 	}
@@ -148,7 +149,7 @@ public class ChangeField extends JFrame {
 	public void setVisible(boolean b) {
 		List<String> list = new ArrayList<>();
 		list.add("");
-		for (Program.Field field1 : Main.m.popup.program.fields) list.add(field1.name);
+		for (var field1 : Main.m.popup.program.fields) list.add(field1.name);
 		fieldName.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 		
 		field = null;
@@ -172,7 +173,7 @@ public class ChangeField extends JFrame {
 		fieldName.setModel(new DefaultComboBoxModel<>(new String[]{command.fieldName}));
 		fieldName.setEnabled(false);
 		
-		for (Program.Field f : Main.m.popup.program.fields) if (f.name.equals(command.fieldName)) {
+		for (var f : Main.m.popup.program.fields) if (f.name.equals(command.fieldName)) {
 			field = f;
 			break;
 		}
