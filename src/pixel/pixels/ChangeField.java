@@ -1,8 +1,9 @@
 package pixel.pixels;
 
 import pixel.pixels.data.commands.custom.FieldCommand;
-import pixel.pixels.data.program.Field;
-import pixel.pixels.data.program.Program;
+import pixel.pixels.data.program.field.BoolField;
+import pixel.pixels.data.program.field.Field;
+import pixel.pixels.data.program.field.IntField;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -34,10 +35,11 @@ public class ChangeField extends JFrame {
 		fieldName.addActionListener(e -> {
 			if (((String) Objects.requireNonNull(fieldName.getSelectedItem())).isEmpty()) return;
 			field = null;
-			for (var f1 : Main.m.popup.program.fields) if (f1.name.equals(fieldName.getSelectedItem())) {
-				field = f1;
-				break;
-			}
+			for (var f1 : Main.m.popup.program.fields)
+				if (f1.name.equals(fieldName.getSelectedItem())) {
+					field = f1;
+					break;
+				}
 			if (field == null) {
 				comboBox.setEnabled(false);
 				comboBox1.setEnabled(false);
@@ -46,12 +48,12 @@ public class ChangeField extends JFrame {
 				valueInt.setVisible(false);
 				return;
 			}
-			if (field.isNum) {
+			if (field instanceof IntField) {
 				comboBox.setEnabled(true);
 				valueInt.setVisible(true);
 				valueBool.setVisible(false);
 			}
-			else {
+			else if (field instanceof BoolField) {
 				comboBox.setEnabled(false);
 				valueBool.setVisible(true);
 				valueInt.setVisible(false);
@@ -67,7 +69,7 @@ public class ChangeField extends JFrame {
 			setValue(comboBox1.getSelectedIndex());
 			valueBool.setSelectedIndex(0);
 			if (field == null) return;
-			if (field.isNum) {
+			if (field instanceof IntField) {
 				if (comboBox1.getSelectedIndex() == 0) {
 					valueInt.setVisible(true);
 					valueBool.setVisible(false);
@@ -77,7 +79,7 @@ public class ChangeField extends JFrame {
 					valueBool.setVisible(true);
 				}
 			}
-			else {
+			else if (field instanceof BoolField) {
 				valueInt.setVisible(false);
 				valueBool.setVisible(true);
 			}
@@ -88,44 +90,21 @@ public class ChangeField extends JFrame {
 			if (element == null) {
 				int place = m.popup.function.commands.size();
 				FieldCommand command = null;
-				if (field.isNum) {
-					command = new FieldCommand(
-							field.name,
-							(Integer) valueInt.getValue(),
-							comboBox.getSelectedIndex(),
-							comboBox1.getSelectedIndex()==0?"":valueBool.getItemAt(valueBool.getSelectedIndex()),
-							place,
-							(int) delay.getValue()
-							);
+				if (field instanceof IntField) {
+					command = new FieldCommand(field.name, comboBox1.getSelectedIndex() == 0 ? valueBool.getItemAt(valueBool.getSelectedIndex()) : "", valueInt.getValue(), comboBox.getSelectedIndex(), place, (Integer) delay.getValue());
 				}
-				else {
-					command = new FieldCommand(
-							field.name,
-							valueBool.getSelectedIndex()==0,
-							comboBox1.getSelectedIndex()==0?"":valueBool.getItemAt(valueBool.getSelectedIndex()),
-							place,
-							(int) delay.getValue()
-							);
+				else if (field instanceof BoolField) {
+					command = new FieldCommand(field.name, comboBox1.getSelectedIndex() == 0 ? valueBool.getItemAt(valueBool.getSelectedIndex()) : "", valueBool.getItemAt(valueBool.getSelectedIndex()), comboBox.getSelectedIndex(), place, (Integer) delay.getValue());
 				}
 				m.popup.function.commands.add(command);
 			}
 			else {
-				if (element.isNum) {
-					if (comboBox1.getSelectedIndex() == 0) {
-						element.intValue = (int) valueInt.getValue();
-						element.field = "";
-					}
-					else element.field = valueBool.getItemAt(valueBool.getSelectedIndex());
-					element.mode = comboBox.getSelectedIndex();
-					element.delay = Integer.parseInt(delay.getValue().toString());
-				}
-				else {
-					if (comboBox1.getSelectedIndex() == 0) {
-						element.boolValue = valueBool.getSelectedIndex() == 0;
-						element.field = "";
-					}
-					else element.field = valueBool.getItemAt(valueBool.getSelectedIndex());
-				}
+				if (field instanceof IntField) element.value = valueInt.getValue();
+				else if (field instanceof BoolField) element.value = valueBool.getItemAt(valueBool.getSelectedIndex());
+				element.fieldName2 = comboBox1.getSelectedIndex() == 1 ? valueBool.getItemAt(valueBool.getSelectedIndex()) : "";
+				element.mode = comboBox.getSelectedIndex();
+				element.delay = Integer.parseInt(delay.getValue().toString());
+				element.fieldName = field.name;
 			}
 			super.setVisible(false);
 			m.popup.updateList();
@@ -140,7 +119,8 @@ public class ChangeField extends JFrame {
 		}
 		else {
 			list.add("");
-			for (var f : Main.m.popup.program.fields) if (!f.name.equals(fieldName.getSelectedItem()) && f.isNum==field.isNum) list.add(f.name);
+			for (var f : Main.m.popup.program.fields)
+				if (!f.name.equals(fieldName.getSelectedItem()) && f.getClass() == field.getClass()) list.add(f.name);
 		}
 		valueBool.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 	}
@@ -150,6 +130,7 @@ public class ChangeField extends JFrame {
 		List<String> list = new ArrayList<>();
 		list.add("");
 		for (var field1 : Main.m.popup.program.fields) list.add(field1.name);
+		
 		fieldName.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 		
 		field = null;
@@ -170,22 +151,25 @@ public class ChangeField extends JFrame {
 	}
 	
 	public void setVisible(FieldCommand command) {
-		fieldName.setModel(new DefaultComboBoxModel<>(new String[]{command.fieldName}));
-		fieldName.setEnabled(false);
+		List<String> list = new ArrayList<>();
+		list.add("");
+		for (var field1 : Main.m.popup.program.fields) list.add(field1.name);
+		fieldName.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
+		fieldName.setSelectedIndex(list.indexOf(command.fieldName));
 		
-		for (var f : Main.m.popup.program.fields) if (f.name.equals(command.fieldName)) {
-			field = f;
-			break;
-		}
+		for (var f : Main.m.popup.program.fields)
+			if (f.name.equals(command.fieldName)) {
+				field = f;
+				break;
+			}
 		
-		
-		if (command.isNum) {
+		if (field instanceof IntField) {
 			comboBox.setEnabled(true);
 			valueInt.setVisible(true);
 			valueBool.setVisible(false);
 			comboBox.setSelectedIndex(command.mode);
 		}
-		else {
+		else if (field instanceof BoolField) {
 			comboBox.setEnabled(false);
 			valueBool.setVisible(true);
 			valueInt.setVisible(false);
@@ -193,19 +177,20 @@ public class ChangeField extends JFrame {
 		
 		comboBox1.setEnabled(true);
 		
-		if (command.field.isEmpty()) {
+		if (command.fieldName2.isEmpty()) {
 			comboBox1.setSelectedIndex(0);
 			setValue(0);
-			if (command.isNum) valueInt.setValue(command.intValue);
-			else valueBool.setSelectedIndex(command.boolValue ? 0 : 1);
+			if (field instanceof IntField f) valueInt.setValue(f.value);
+			else if (field instanceof BoolField f) valueBool.setSelectedIndex(f.value ? 0 : 1);
 		}
 		else {
 			comboBox1.setSelectedIndex(1);
 			setValue(1);
-			for (int i = 0; i < valueBool.getItemCount(); i++) if (valueBool.getItemAt(i).equals(command.field)) {
-				valueBool.setSelectedIndex(i);
-				break;
-			}
+			for (int i = 0; i < valueBool.getItemCount(); i++)
+				if (valueBool.getItemAt(i).equals(command.fieldName2)) {
+					valueBool.setSelectedIndex(i);
+					break;
+				}
 		}
 		
 		this.element = command;

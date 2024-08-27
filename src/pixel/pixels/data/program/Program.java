@@ -1,6 +1,12 @@
 package pixel.pixels.data.program;
 
 import com.google.gson.Gson;
+import pixel.pixels.data.program.field.BoolField;
+import pixel.pixels.data.program.field.Field;
+import pixel.pixels.data.program.field.IntField;
+import pixel.pixels.data.program.field.StringFiled;
+import pixel.pixels.data.program.field.fileFields.ImageFileField;
+import pixel.pixels.data.program.field.fileFields.TextFileField;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -16,11 +22,17 @@ public class Program {
 	public List<Field> fields = new ArrayList<>();
 	public List<Field> runFields = new ArrayList<>();
 	
+	public List<IntField> intFields = new ArrayList<>();
+	public List<BoolField> boolFields = new ArrayList<>();
+	public List<StringFiled> stringFiledList = new ArrayList<>();
+	public List<TextFileField> textFileFields = new ArrayList<>();
+	public List<ImageFileField> imageFileFields = new ArrayList<>();
+	
 	private static final Logger logger = Logger.getLogger(Program.class.getName());
 	
 	public void setRunFields() {
 		runFields = new ArrayList<>();
-		fields.forEach(f -> runFields.add(new Field(f.name, f.intValue, f.boolValue, f.isNum)));
+		fields.forEach(f -> runFields.add(f.clone()));
 	}
 	
 	public Field getField(String name) {
@@ -47,7 +59,12 @@ public class Program {
 		pr.classes = new ArrayList<>();
 		pr.fileName = program.fileName;
 		pr.filePath = program.filePath;
-		pr.fields = program.fields;
+		
+		pr.fields.addAll(program.intFields);
+		pr.fields.addAll(program.boolFields);
+		pr.fields.addAll(program.stringFiledList);
+		pr.fields.addAll(program.textFileFields);
+		pr.fields.addAll(program.imageFileFields);
 		
 		for (MyClass cl : program.classes) pr.classes.add(cl.afterLoad());
 		
@@ -58,9 +75,10 @@ public class Program {
 		Program save = new Program();
 		save.fileName = program.fileName;
 		save.filePath = program.filePath;
-		save.fields = program.fields;
+		save.fields = null;
 		save.runFields = null;
 		for (MyClass myClass : program.classes) save.classes.add(myClass.toSave());
+		for (Field f : program.fields) f.addToFieldList(save);
 		File file = new File(program.filePath + program.fileName);
 		if (!file.exists() && !file.createNewFile()) {
 			logger.log(Level.WARNING, "Не удалось создать файл");

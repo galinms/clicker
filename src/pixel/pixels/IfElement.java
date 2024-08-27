@@ -2,8 +2,9 @@ package pixel.pixels;
 
 import pixel.pixels.data.commands.custom.Condition;
 import pixel.pixels.data.commands.custom.IfCommand;
-import pixel.pixels.data.program.Field;
-import pixel.pixels.data.program.Program;
+import pixel.pixels.data.program.field.BoolField;
+import pixel.pixels.data.program.field.Field;
+import pixel.pixels.data.program.field.IntField;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -43,13 +44,13 @@ public class IfElement extends JFrame {
 						break;
 					}
 				if (field == null) return;
-				if (field.isNum) {
+				if (field instanceof IntField) {
 					comboBox.setEnabled(true);
 					comboBox1.setEnabled(true);
 					comboBox1.setSelectedIndex(0);
 					save.setEnabled(true);
 				}
-				else {
+				else if (field instanceof BoolField) {
 					field2.setModel(new DefaultComboBoxModel<>(new String[]{"true", "false"}));
 					field2.setSelectedIndex(0);
 					value.setVisible(false);
@@ -67,11 +68,11 @@ public class IfElement extends JFrame {
 		});
 		comboBox1.addActionListener(e -> {
 			if (comboBox1.getSelectedIndex() == 0) {
-				if (field.isNum) {
+				if (field instanceof IntField) {
 					value.setVisible(!clazz.getItemAt(clazz.getSelectedIndex()).isEmpty());
 					field2.setVisible(false);
 				}
-				else {
+				else if (field instanceof BoolField) {
 					field2.setModel(new DefaultComboBoxModel<>(new String[]{"true", "false"}));
 					field2.setSelectedIndex(0);
 				}
@@ -89,7 +90,7 @@ public class IfElement extends JFrame {
 		save.addActionListener(e -> {
 			if (element == null) {
 				Condition c = new Condition(field1.getItemAt(field1.getSelectedIndex()), comboBox.getItemAt(comboBox.getSelectedIndex()), "");
-				if (comboBox1.getSelectedIndex() == 0 && field.isNum) c.right = value.getValue().toString();
+				if (comboBox1.getSelectedIndex() == 0 && field instanceof IntField) c.right = value.getValue().toString();
 				else c.right = field2.getItemAt(field2.getSelectedIndex());
 				Main.m.popup.function.commands.add(new IfCommand(c, clazz.getItemAt(clazz.getSelectedIndex()), Main.m.popup.function.commands.size(), Integer.parseInt(delay.getValue().toString())));
 			}
@@ -98,7 +99,7 @@ public class IfElement extends JFrame {
 				element.programName = clazz.getItemAt(clazz.getSelectedIndex());
 				element.condition.left = field1.getItemAt(field1.getSelectedIndex());
 				element.condition.middle = comboBox.getItemAt(comboBox.getSelectedIndex());
-				if (comboBox1.getSelectedIndex() == 0 && field.isNum)
+				if (comboBox1.getSelectedIndex() == 0 && field instanceof IntField)
 					element.condition.right = value.getValue().toString();
 				else element.condition.right = field2.getItemAt(field2.getSelectedIndex());
 			}
@@ -119,7 +120,7 @@ public class IfElement extends JFrame {
 		List<String> list = new ArrayList<>();
 		list.add("");
 		for (var f : Main.m.popup.program.fields)
-			if (!f.name.equals(field1.getItemAt(field1.getSelectedIndex())) && f.isNum == field.isNum) list.add(f.name);
+			if (!f.name.equals(field1.getItemAt(field1.getSelectedIndex())) && f.getNameAsString().equals(field.getNameAsString())) list.add(f.name);
 		field2.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 	}
 	

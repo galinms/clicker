@@ -3,8 +3,6 @@ package pixel.pixels;
 import pixel.pixels.data.program.MyClass;
 
 import javax.swing.*;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 import java.util.ArrayList;
 
 public class AddClass extends JFrame {
@@ -16,32 +14,21 @@ public class AddClass extends JFrame {
 	
 	private MyClass element = null;
 	
+	private static final String badSymbols = "1234567890+=!@#$%^&*()-~`<>,./?:;\\\"'[]{} \t|";
+	
 	public AddClass() {
 		super("Мастер по классам");
 		setBounds(0, 0, 300, 200);
 		add(panel1);
-		name.addKeyListener(new KeyListener() {
-			@Override
-			public void keyTyped(KeyEvent e) {
+		name.addKeyListener(new KeyListener().addKeyReleasedListener(e -> {
+			boolean b = !name.getText().isEmpty() && !badSymbols.contains(name.getText().split("")[0]);
+			if (b) for (MyClass clazz : Main.m.popup.program.classes) if (clazz.name.equals(name.getText())) {
+				b = false;
+				break;
 			}
-			
-			@Override
-			public void keyPressed(KeyEvent e) {
-			
-			}
-			
-			private static final String badSymbols = "1234567890+=!@#$%^&*()-~`<>,./?:;\\\"'[]{} 	|";
-			
-			@Override
-			public void keyReleased(KeyEvent e) {
-				boolean b = !name.getText().isEmpty() && !badSymbols.contains(name.getText().split("")[0]);
-				if (b) for (MyClass clazz : Main.m.popup.program.classes) if (clazz.name.equals(name.getText())) {
-					b = false;
-					break;
-				}
-				save.setEnabled(b);
-			}
-		});
+			save.setEnabled(b);
+			return true;
+		}));
 		save.addActionListener(e -> {
 			if (element == null) {
 				MyClass clazz = new MyClass(name.getText(), thread.isSelected());

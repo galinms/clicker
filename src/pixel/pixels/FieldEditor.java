@@ -1,7 +1,5 @@
 package pixel.pixels;
 
-import pixel.pixels.data.program.Program;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -46,8 +44,8 @@ public class FieldEditor extends JFrame implements KeyListener {
 		for (var field : Main.m.popup.program.fields) {
 			JPanel p = new JPanel();
 			p.add(new JLabel("Имя: " + field.name));
-			p.add(new JLabel("Тип: " + (field.isNum ? "числовая" : "логическая")));
-			p.add(new JLabel("Значение: " + (field.isNum ? field.intValue : field.boolValue)));
+			p.add(new JLabel("Тип: " + field.getNameAsString()));
+			p.add(new JLabel("Значение: " + field.getValue()));
 			int finalI = i;
 			p.addMouseListener(new MouseListener() {
 				@Override

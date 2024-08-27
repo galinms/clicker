@@ -16,7 +16,7 @@ public class Condition {
 	
 	@Override
 	public String toString() {
-		return "Condition{" + "left='" + left + '\'' + ", middle='" + middle + '\'' + ", right='" + right + '\'' + '}';
+		return "Condition{Left = '" + left + "', Middle = '" + middle + "', Right = '" + right + "'}";
 	}
 	
 }

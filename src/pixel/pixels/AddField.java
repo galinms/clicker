@@ -1,10 +1,10 @@
 package pixel.pixels;
 
-import pixel.pixels.data.program.Field;
+import pixel.pixels.data.program.field.BoolField;
+import pixel.pixels.data.program.field.Field;
+import pixel.pixels.data.program.field.IntField;
 
 import javax.swing.*;
-import java.awt.event.KeyEvent;
-import java.awt.event.KeyListener;
 
 public class AddField extends JFrame {
 	
@@ -18,6 +18,8 @@ public class AddField extends JFrame {
 	private Field element = null;
 	
 	private boolean isCorrectName = false;
+	
+	private static final String badSymbols = "1234567890+=!@#$%^&*()-~`<>,./?:;\\\"'[]{} \t|";
 	
 	public AddField() {
 		super("Мастер по переменным");
@@ -34,36 +36,22 @@ public class AddField extends JFrame {
 				value1.setVisible(true);
 			}
 		});
-		name.addKeyListener(new KeyListener() {
-			@Override
-			public void keyTyped(KeyEvent e) {
-			
+		name.addKeyListener(new KeyListener().addKeyReleasedListener(e -> {
+			isCorrectName = !name.getText().isEmpty() && !badSymbols.contains(name.getText().split("")[0]);
+			if (isCorrectName) for (var field : Main.m.popup.program.fields) if (field.name.equals(name.getText())) {
+				isCorrectName = false;
+				break;
 			}
-			
-			@Override
-			public void keyPressed(KeyEvent e) {
-			}
-			
-			private static final String badSymbols = "1234567890+=!@#$%^&*()-~`<>,./?:;\\\"'[]{} \t|";
-			
-			@Override
-			public void keyReleased(KeyEvent e) {
-				isCorrectName = !name.getText().isEmpty() && !badSymbols.contains(name.getText().split("")[0]);
-				if (isCorrectName) for (var field : Main.m.popup.program.fields) if (field.name.equals(name.getText())) {
-					isCorrectName = false;
-					break;
-				}
-				save.setEnabled(isCorrectName);
-			}
-		});
+			save.setEnabled(isCorrectName);
+			return true;
+		}));
 		save.addActionListener(e -> {
-			if (element == null) {
-				Main.m.popup.program.fields.add(new Field(name.getText(), (Integer) value.getValue(), value1.getSelectedIndex() == 0, type.getSelectedIndex() == 0));
-			}
+			Field f;
+			if (type.getSelectedIndex()==0) f = new IntField(name.getText(), (Integer) value.getValue());
+			else f = new BoolField(name.getText(), value1.getSelectedIndex() == 0);
+			if (element == null) Main.m.popup.program.fields.add(f);
 			else {
-				element.intValue = (int) value.getValue();
-				element.boolValue = value1.getSelectedIndex()==0;
-				element.isNum = type.getSelectedIndex()==0;
+				Main.m.popup.program.fields.replaceAll(field -> field == element ? f : field);
 			}
 			setVisible(false);
 			Main.m.popup.fieldEditor.updateList();
@@ -84,9 +72,9 @@ public class AddField extends JFrame {
 	}
 	
 	public void setVisible(Field field) {
-		type.setSelectedIndex(field.isNum ? 0 : 1);
-		value.setValue(field.intValue);
-		value1.setSelectedIndex(field.boolValue ? 0 : 1);
+		type.setSelectedIndex(field instanceof IntField ? 0 : 1);
+		if (field instanceof IntField f1) value.setValue(f1.value);
+		else if (field instanceof BoolField f1) value1.setSelectedIndex(f1.value ? 0 : 1);
 		name.setText(field.name);
 		this.element = field;
 		save.setEnabled(true);

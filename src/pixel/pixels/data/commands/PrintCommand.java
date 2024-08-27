@@ -10,18 +10,18 @@ import java.util.logging.Level;
 
 public class PrintCommand extends Command {
 	
-	public String text;
+	public String field;
 	
 	public PrintCommand(String field, int place, long delay) {
 		super(place, delay);
-		this.text = field;
+		this.field = field;
 	}
 	
 	@Override
 	public void gui(JPanel panel) {
 		panel.setLayout(new GridLayout(2, 1));
 		panel.add(new JLabel("print"));
-		panel.add(new JLabel(text));
+		panel.add(new JLabel(field));
 	}
 	
 	@Override
@@ -31,7 +31,7 @@ public class PrintCommand extends Command {
 	
 	@Override
 	public void run(Program program) {
-		for (var f : Main.m.popup.program.runFields) if (f.name.equals(text)) {
+		for (var f : Main.m.popup.program.runFields) if (f.name.equals(field)) {
 			logger.log(Level.INFO, "{0}", f);
 			break;
 		}

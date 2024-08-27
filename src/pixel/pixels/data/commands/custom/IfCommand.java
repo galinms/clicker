@@ -5,6 +5,8 @@ import pixel.pixels.StartProgram;
 import pixel.pixels.data.commands.Command;
 import pixel.pixels.data.program.MyClass;
 import pixel.pixels.data.program.Program;
+import pixel.pixels.data.program.field.BoolField;
+import pixel.pixels.data.program.field.Field;
 
 import javax.swing.*;
 import java.awt.*;
@@ -59,38 +61,15 @@ public class IfCommand extends Command {
 		if (condition.right.isEmpty() && condition.middle.isEmpty()) {
 			if (condition.left.equals("true") || condition.left.equals("1")) new StartProgram(cl, program).start();
 			var f = program.getField(condition.left);
-			if (!f.isNum && f.boolValue) new StartProgram(cl, program).start();
+			if (f instanceof BoolField f1 && f1.value) new StartProgram(cl, program).start();
 		}
 		else {
-			var f = program.getField(condition.left);
-			var f1 = program.getField(condition.right);
-			if (f == null) return;
-			if (!isInt(condition.right) && f1 == null) return;
-			if (switch (condition.middle) {
-				case "==" -> {
-					if (isInt(condition.right)) yield Integer.parseInt(condition.right) == f.intValue;
-					else yield f.intValue == f1.intValue;
-				}
-				case "<=" -> {
-					if (isInt(condition.right)) yield f.intValue <= Integer.parseInt(condition.right);
-					else yield f.intValue <= f1.intValue;
-				}
-				case ">=" -> {
-					if (isInt(condition.right)) yield f.intValue >= Integer.parseInt(condition.right);
-					else yield f.intValue >= f1.intValue;
-				}
-				case "<" -> {
-					if (isInt(condition.right)) yield f.intValue < Integer.parseInt(condition.right);
-					else yield f.intValue < f1.intValue;
-				}
-				case ">" -> {
-					if (isInt(condition.right)) yield f.intValue > Integer.parseInt(condition.right);
-					else yield f.intValue > f1.intValue;
-				}
-				default -> false;
-			}) {
-				new StartProgram(cl, program).start();
-			}
+			Field field = program.getField(condition.left);
+			Field field1 = program.getField(condition.right);
+			boolean b = false;
+			if (field1 == null) b = field.compare(condition.right, condition.middle);
+			else b = field.compare(field1.getValue(), condition.middle);
+			if (b) new StartProgram(cl, program).start();
 		}
 	}
 	
