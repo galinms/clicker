@@ -46,7 +46,8 @@ public class ImageFileField extends Field {
 					return true;
 				}
 				
-			} catch (NumberFormatException|IOException|AWTException ignored) {}
+			} catch (NumberFormatException|IOException|AWTException ignored) {
+			}
 		}
 		return false;
 	}

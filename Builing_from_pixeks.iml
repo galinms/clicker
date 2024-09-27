@@ -12,7 +12,8 @@
     <orderEntry type="library" name="jgoodies-binding-2.13.0" level="project" />
     <orderEntry type="library" name="JnativeHook" level="project" />
     <orderEntry type="library" name="robot" level="project" />
-    <orderEntry type="library" name="robot_jar" level="project" />
     <orderEntry type="library" name="gson" level="project" />
+    <orderEntry type="library" name="libs" level="project" />
+    <orderEntry type="library" name="javaluator" level="project" />
   </component>
 </module>

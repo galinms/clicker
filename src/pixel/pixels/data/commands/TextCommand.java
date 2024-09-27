@@ -36,16 +36,25 @@ public class TextCommand extends Command {
 	
 	@Override
 	public void run(Program program) {
-		for (String s : text.split("~~~")) {
-			if (s.contains("~~")) {
-				String[] s2 = s.split("~~");
+		
+		String s = text;
+		
+		for (var f : program.runFields) {
+			s = s.replaceAll("~~~" + f.name + "~~0~~~", f.getValue().toString());
+			s = s.replaceAll("~~~" + f.name + "~~1~~~", f.name);
+			s = s.replaceAll("~~~" + f.name + "~~2~~~", f.toString());
+		}
+		
+		for (String s1 : s.split("~~~")) {
+			if (s1.contains("~~")) {
+				String[] s2 = s1.split("~~");
 				int i = Integer.parseInt(s2[1]);
 				if (i == 0) robot.enterCommand(s2[0], 0);
 				else if (i == 1) robot.commandPress(s2[0]);
 				else if (i == 2) robot.commandRelease(s2[0]);
 			}
 			else {
-				robot.enterText(s, 5);
+				robot.enterText(s1, 5);
 			}
 		}
 	}

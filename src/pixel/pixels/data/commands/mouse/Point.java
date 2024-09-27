@@ -1,17 +1,17 @@
 package pixel.pixels.data.commands.mouse;
 
+import com.yellog.vector.vector2.Vector2S;
+
 public class Point {
 	
-	public Point(int x, int y, long delay) {
+	public Point(Vector2S cords, long delay) {
 		
-		this.x = x;
-		this.y = y;
+		this.cords = cords;
 		this.delay = delay;
 		
 	}
 	
-	public int x;
-	public int y;
+	public Vector2S cords;
 	public long delay;
 	
 }

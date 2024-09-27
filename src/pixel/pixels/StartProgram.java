@@ -8,7 +8,7 @@ import java.awt.*;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-import static com.myCompany.name.Robot.sleep;
+import static com.yellog.Robot.sleep;
 
 public class StartProgram {
 	

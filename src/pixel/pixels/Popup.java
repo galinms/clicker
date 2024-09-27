@@ -5,6 +5,8 @@ import com.github.kwhat.jnativehook.GlobalScreen;
 import com.github.kwhat.jnativehook.NativeHookException;
 import com.github.kwhat.jnativehook.keyboard.NativeKeyEvent;
 import com.github.kwhat.jnativehook.keyboard.NativeKeyListener;
+import com.yellog.Key;
+import com.yellog.MouseListener;
 import pixel.pixels.data.Recent;
 import pixel.pixels.data.commands.Command;
 import pixel.pixels.data.program.MyClass;
@@ -40,8 +42,7 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 	public final IfElement ifElement = new IfElement();
 	public KeyBoard keyBoard;
 	
-	public Program program;
-	public static final String[] serviceCommands = {"enter", "ctrl", "shift", "alt", "tab", "caps", "backspace", "esc", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "insert", "print screen", "home", "scroll lock", "page up", "pause", "delete", "end", "page down", "left", "down", "right", "up"};
+	public transient Program program;
 	private JPanel mainPanel;
 	private JPanel secondPanel;
 	
@@ -49,12 +50,11 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 	int pressed = -1;
 	boolean temp = true;
 	
-	MyClass function;
-	boolean off = false;
-	
-	boolean ctrl = false;
+	transient MyClass function;
 	
 	public String className = "main";
+	
+	private transient Key key = new Key();
 	
 	public Popup() throws IOException, NativeHookException {
 		super("test");
@@ -63,7 +63,6 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 		addWindowListener(new WindowAdapter() {
 			@Override
 			public void windowClosing(WindowEvent e) {
-				off = true;
 				save();
 				System.exit(0);
 			}
@@ -85,7 +84,8 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 				load(tempFile1.getParent() + "\\", tempFile1.getName());
 				updateList2();
 				updateList();
-			} catch (IOException ignored) {
+			} catch (IOException ex) {
+				throw new RuntimeException(ex);
 			}
 		});
 		menu1.add(newFile);
@@ -137,7 +137,8 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 			try {
 				if (temp) saveAs();
 				else save();
-			} catch (IOException ignored) {
+			} catch (IOException ex) {
+				throw new RuntimeException(ex);
 			}
 		});
 		menu1.add(save);
@@ -160,13 +161,13 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 		});
 		menu3.add(deleteEl);
 		JMenu menu4 = new JMenu("Переменные");
-		JMenuItem fieldEditor = new JMenuItem("Редактор");
-		fieldEditor.addActionListener(e -> this.fieldEditor.setVisible(true));
-		menu4.add(fieldEditor);
+		JMenuItem fEditor = new JMenuItem("Редактор");
+		fEditor.addActionListener(e -> this.fieldEditor.setVisible(true));
+		menu4.add(fEditor);
 		JMenu menu5 = new JMenu("Классы");
-		JMenuItem classEditor = new JMenuItem("Редактор");
-		classEditor.addActionListener(e -> this.classEditor.setVisible(true));
-		menu5.add(classEditor);
+		JMenuItem cEditor = new JMenuItem("Редактор");
+		cEditor.addActionListener(e -> this.classEditor.setVisible(true));
+		menu5.add(cEditor);
 		menu.add(menu1);
 		menu.add(menu2);
 		menu.add(menu3);
@@ -177,44 +178,35 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 		updateList();
 		GlobalScreen.registerNativeHook();
 		GlobalScreen.addNativeKeyListener(this);
-	}
-	
-	@Override
-	public void keyTyped(KeyEvent e) {}
-	
-	@Override
-	public void keyPressed(KeyEvent e) {
-		if (e.getKeyCode() == 17) ctrl = true;
-		else if (e.getKeyCode() == 83 && ctrl) {
-			try {
-				if (temp) saveAs();
-				else save();
-			} catch (IOException ex) {
-				throw new RuntimeException(ex);
-			}
-		}
-	}
-	
-	@Override
-	public void keyReleased(KeyEvent e) {
-		if (e.getKeyCode() == 17) ctrl = false;
-		String str = e.paramString().split(",")[2].split("=")[1];
-		if (str.equals("F5")) {
-			try {
-				className = function.name;
-				load(program.filePath, program.fileName);
-				className = "main";
-				updateList2();
-				updateList();
-			} catch (IOException ex) {
-				throw new RuntimeException(ex);
-			}
-		}
-		else if (str.equals("Delete") && pressed != -1) deleteElement(function.commands.get(pressed));
-		else if (str.equals("Up")) {
-			if (function.commands.isEmpty()) return;
-			if (ctrl) {
-				if (pressed > 0) {
+		
+		key.addListener(new Key.Listener(keysList -> {
+			if (keysList.contains("Ctrl")) {
+				if (keysList.contains("S")) {
+					try {
+						if (temp) saveAs();
+						else save();
+					} catch (IOException ex) {
+						throw new RuntimeException(ex);
+					}
+				}
+				else if (keysList.contains("Down")) {
+					if (pressed < function.commands.size()) {
+						Command c1 = function.commands.get(pressed);
+						Command c2 = function.commands.get(pressed + 1);
+						
+						if (c1 != null && c2 != null) {
+							c1.place++;
+							c2.place--;
+							function.commands.set(pressed, c2);
+							function.commands.set(pressed + 1, c1);
+							int p = pressed + 1;
+							updateList();
+							pressed = p;
+							mainPanel.getComponent(pressed).setBackground(new Color(91, 165, 190));
+						}
+					}
+				}
+				else if (keysList.contains("Up") && pressed > 0) {
 					Command c1 = function.commands.get(pressed);
 					Command c2 = function.commands.get(pressed - 1);
 					if (c1 != null && c2 != null) {
@@ -228,41 +220,54 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 						mainPanel.getComponent(pressed).setBackground(new Color(91, 165, 190));
 					}
 				}
+				
 			}
-			else {
-				if (pressed > -1) pressed--;
-				mainPanel.getComponent(pressed + 1).setBackground(new Color(255, 255, 255));
-				if (pressed != -1) mainPanel.getComponent(pressed).setBackground(new Color(91, 165, 190));
-			}
-		}
-		else if (str.equals("Down")) {
-			if (function.commands.isEmpty()) return;
-			if (ctrl) {
-				if (pressed < function.commands.size()) {
-					Command c1 = function.commands.get(pressed);
-					Command c2 = function.commands.get(pressed + 1);
-					
-					if (c1 != null && c2 != null) {
-						c1.place++;
-						c2.place--;
-						function.commands.set(pressed, c2);
-						function.commands.set(pressed + 1, c1);
-						int p = pressed + 1;
-						updateList();
-						pressed = p;
-						mainPanel.getComponent(pressed).setBackground(new Color(91, 165, 190));
-					}
+		}, 2));
+		key.addListener(new Key.Listener(keysList -> {
+			if (keysList.contains("F5")) {
+				try {
+					className = function.name;
+					load(program.filePath, program.fileName);
+					className = "main";
+					updateList2();
+					updateList();
+				} catch (IOException ex) {
+					throw new RuntimeException(ex);
 				}
 			}
-			else {
-				if (pressed < function.commands.size() - 1) pressed++;
-				if (pressed > 0) mainPanel.getComponent(pressed - 1).setBackground(new Color(255, 255, 255));
-				mainPanel.getComponent(pressed).setBackground(new Color(91, 165, 190));
+			if (pressed != -1) {
+				if (keysList.contains("Enter")) function.commands.get(pressed).changeElement();
+				else if (keysList.contains("Delete")) deleteElement(function.commands.get(pressed));
 			}
-		}
-		else if (str.equals("Enter") && pressed != -1) function.commands.get(pressed).changeElement();
+			if (!function.commands.isEmpty()) {
+				if (keysList.contains("Up")) {
+					if (pressed > -1) pressed--;
+					mainPanel.getComponent(pressed + 1).setBackground(new Color(255, 255, 255));
+					if (pressed != -1) mainPanel.getComponent(pressed).setBackground(new Color(91, 165, 190));
+				}
+				else if (keysList.contains("Down")) {
+					if (pressed < function.commands.size() - 1) pressed++;
+					if (pressed > 0) mainPanel.getComponent(pressed - 1).setBackground(new Color(255, 255, 255));
+					mainPanel.getComponent(pressed).setBackground(new Color(91, 165, 190));
+				}
+			}
+		}));
 	}
 	
+	@Override
+	public void keyTyped(KeyEvent e) {}
+	
+	@Override
+	public void keyPressed(KeyEvent e) {
+		key.keyPressed(e);
+	}
+	
+	@Override
+	public void keyReleased(KeyEvent e) {
+		key.keyReleased(e);
+	}
+	
+	@Override
 	public void nativeKeyReleased(NativeKeyEvent e) {
 		String str = e.paramString().split(",")[2].split("=")[1];
 		if (str.equals("F6")) start();
@@ -332,13 +337,7 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 		for (MyClass cl : program.classes) {
 			if (cl.name.equals(className)) {
 				function = cl;
-				if (!temp) {
-					Recent rc = Recent.read();
-					Recent.File file = new Recent.File(filePath, fileName);
-					for (Recent.File file1 : rc.files) if (file.equals(file1)) return;
-					rc.files.add(file);
-					Recent.write(rc);
-				}
+				if (!temp) Recent.add(new Recent.File(filePath, fileName));
 				return;
 			}
 		}

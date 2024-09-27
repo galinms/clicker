@@ -13,8 +13,6 @@
     <children>
       <grid id="d8b2" layout-manager="FormLayout">
         <rowspec value="center:d:grow"/>
-        <colspec value="fill:293px:grow"/>
-        <colspec value="left:0dlu:noGrow"/>
         <colspec value="fill:d:grow"/>
         <constraints>
           <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="3" hsize-policy="3" anchor="0" fill="3" indent="0" use-parent-layout="false"/>
@@ -25,23 +23,11 @@
         <children>
           <component id="949a6" class="javax.swing.JButton" binding="b">
             <constraints>
-              <grid row="0" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
+              <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
               <forms/>
             </constraints>
             <properties>
               <text value="Сохранить"/>
-            </properties>
-          </component>
-          <component id="87e6c" class="javax.swing.JComboBox" binding="change">
-            <constraints>
-              <grid row="0" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
-              <forms/>
-            </constraints>
-            <properties>
-              <model>
-                <item value="Вверх"/>
-                <item value="Вниз"/>
-              </model>
             </properties>
           </component>
         </children>
@@ -71,15 +57,17 @@
               <text value="Задержка перед(1/1000 сек)"/>
             </properties>
           </component>
-          <component id="90141" class="javax.swing.JSpinner" binding="value">
-            <constraints>
-              <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
-            </constraints>
-            <properties/>
-          </component>
           <component id="bfaaf" class="javax.swing.JSpinner" binding="delay">
             <constraints>
               <grid row="1" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
+            </constraints>
+            <properties/>
+          </component>
+          <component id="1096e" class="javax.swing.JTextField" binding="value">
+            <constraints>
+              <grid row="0" column="1" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+                <preferred-size width="150" height="-1"/>
+              </grid>
             </constraints>
             <properties/>
           </component>

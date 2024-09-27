@@ -1,6 +1,5 @@
 package pixel.pixels;
 
-import pixel.pixels.data.program.Program;
 import pixel.pixels.data.commands.custom.Condition;
 import pixel.pixels.data.commands.custom.ForCommand;
 

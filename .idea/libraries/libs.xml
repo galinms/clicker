@@ -1,0 +1,11 @@
+<component name="libraryTable">
+  <library name="libs">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/../libs/out/artifacts/libs_jar/libs.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES>
+      <root url="jar://$PROJECT_DIR$/../libs/out/artifacts/libs_jar/libs.jar!/" />
+    </SOURCES>
+  </library>
+</component>

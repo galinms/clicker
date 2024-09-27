@@ -16,15 +16,17 @@ public class KeyBoard extends JFrame {
 	private JSpinner delay;
 	private TextCommand element = null;
 	
+	private static final String[] serviceCommands = {"enter", "ctrl", "shift", "alt", "tab", "caps", "backspace", "esc", "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "f10", "f11", "f12", "insert", "print screen", "home", "scroll lock", "page up", "pause", "delete", "end", "page down", "left", "down", "right", "up"};
+	
 	KeyBoard() {
 		super("Мастер по созданию новых элементов");
 		setBounds(0, 0, 600, 400);
 		add(panel);
 		delay.setValue(5);
 		((SpinnerNumberModel) delay.getModel()).setMinimum(0);
-		for (String s : Popup.serviceCommands) serviceCommand.addItem(s);
+		for (String s : serviceCommands) serviceCommand.addItem(s);
 		
-		serviceCommand.addActionListener(e -> text.append("~~~" + Popup.serviceCommands[serviceCommand.getSelectedIndex()] + "~~" + serviceCommand2.getSelectedIndex() + "~~~"));
+		serviceCommand.addActionListener(e -> text.append("~~~" + serviceCommands[serviceCommand.getSelectedIndex()] + "~~" + serviceCommand2.getSelectedIndex() + "~~~"));
 		
 		doneButton.addActionListener(e -> {
 			if (element == null)

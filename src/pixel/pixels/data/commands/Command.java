@@ -1,6 +1,7 @@
 package pixel.pixels.data.commands;
 
-import com.myCompany.name.Robot;
+import com.fathzer.soft.javaluator.DoubleEvaluator;
+import com.yellog.Robot;
 import pixel.pixels.data.program.MyClass;
 import pixel.pixels.data.program.Program;
 
@@ -36,6 +37,7 @@ public class Command {
 	public void gui(JPanel panel) {}
 	
 	public void addToCommandList(MyClass myClass) {}
+	
 	public void changeElement() {}
 	
 	protected boolean isInt(String s) {
@@ -50,6 +52,11 @@ public class Command {
 	@Override
 	public String toString() {
 		return "Command{name = '" + getClass().getSimpleName() + "', delay = '" + delay + "', place = '" + place + "'}";
+	}
+	
+	protected final int replaceFields(String s, Program program) {
+		for (var f : program.runFields) s = s.replaceAll("~~" + f.name + "~~", f.getValue().toString());
+		return new DoubleEvaluator().evaluate(s).intValue();
 	}
 	
 }

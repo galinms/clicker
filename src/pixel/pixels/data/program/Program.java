@@ -4,7 +4,7 @@ import com.google.gson.Gson;
 import pixel.pixels.data.program.field.BoolField;
 import pixel.pixels.data.program.field.Field;
 import pixel.pixels.data.program.field.IntField;
-import pixel.pixels.data.program.field.StringFiled;
+import pixel.pixels.data.program.field.StringField;
 import pixel.pixels.data.program.field.fileFields.ImageFileField;
 import pixel.pixels.data.program.field.fileFields.TextFileField;
 
@@ -24,9 +24,14 @@ public class Program {
 	
 	public List<IntField> intFields = new ArrayList<>();
 	public List<BoolField> boolFields = new ArrayList<>();
-	public List<StringFiled> stringFiledList = new ArrayList<>();
+	public List<StringField> stringFieldList = new ArrayList<>();
 	public List<TextFileField> textFileFields = new ArrayList<>();
 	public List<ImageFileField> imageFileFields = new ArrayList<>();
+	
+	@Override
+	public String toString() {
+		return "Program{" + "fileName='" + fileName + '\'' + ", filePath='" + filePath + '\'' + '}';
+	}
 	
 	private static final Logger logger = Logger.getLogger(Program.class.getName());
 	
@@ -62,7 +67,7 @@ public class Program {
 		
 		pr.fields.addAll(program.intFields);
 		pr.fields.addAll(program.boolFields);
-		pr.fields.addAll(program.stringFiledList);
+		pr.fields.addAll(program.stringFieldList);
 		pr.fields.addAll(program.textFileFields);
 		pr.fields.addAll(program.imageFileFields);
 		

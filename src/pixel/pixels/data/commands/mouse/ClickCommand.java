@@ -56,9 +56,7 @@ public class ClickCommand extends Command {
 	
 	public enum Mode {
 		
-		click,
-		down,
-		up
+		click, down, up
 		
 	}
 	

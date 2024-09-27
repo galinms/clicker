@@ -1,15 +1,15 @@
 package pixel.pixels;
 
+import com.yellog.MouseListener;
 import pixel.pixels.data.Recent;
 
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
-import java.awt.event.MouseEvent;
-import java.awt.event.MouseListener;
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -50,8 +50,8 @@ public class OpenRecent extends JFrame implements KeyListener {
 		b2.addActionListener(e -> {
 			if (pressed != -1) {
 				File file = new File(panel.getComponent(pressed).getName());
-				file.delete();
 				try {
+					Files.delete(file.toPath());
 					updateList();
 				} catch (IOException ex) {
 					throw new RuntimeException(ex);
@@ -64,6 +64,7 @@ public class OpenRecent extends JFrame implements KeyListener {
 		pressed = -1;
 		selected = -1;
 		Recent recent = Recent.read();
+		if (recent == null) return;
 		Recent recent1 = new Recent();
 		recent1.files = new ArrayList<>();
 		panel.removeAll();
@@ -71,47 +72,33 @@ public class OpenRecent extends JFrame implements KeyListener {
 		panel.setLayout(new GridLayout(recent.files.size(), 1));
 		int i = 0;
 		for (Recent.File file : recent.files) {
-			File f = new File(file.filePath + file.fileName);
+			File f = new File(file.filePath() + file.fileName());
 			if (!f.exists()) continue;
 			recent1.files.add(file);
 			JPanel pan = new JPanel();
-			pan.setName(file.filePath + file.fileName);
-			pan.add(new JLabel(file.filePath + file.fileName));
+			pan.setName(file.filePath() + file.fileName());
+			pan.add(new JLabel(file.filePath() + file.fileName()));
 			int finalI = i;
-			pan.addMouseListener(new MouseListener() {
-				@Override
-				public void mouseClicked(MouseEvent e) {
+			pan.addMouseListener(new MouseListener().addMousePressedListeners(e -> {
+				if (pressed != -1) panel.getComponent(pressed).setBackground(new Color(255, 255, 255));
+				if (pressed != finalI) {
+					pan.setBackground(new Color(91, 165, 190));
+					pressed = finalI;
 				}
-				
-				@Override
-				public void mousePressed(MouseEvent e) {
-					if (pressed != -1) panel.getComponent(pressed).setBackground(new Color(255, 255, 255));
-					if (pressed != finalI) {
-						pan.setBackground(new Color(91, 165, 190));
-						pressed = finalI;
-					}
-					else {
-						pan.setBackground(new Color(136, 208, 229));
-						pressed = -1;
-					}
+				else {
+					pan.setBackground(new Color(136, 208, 229));
+					pressed = -1;
 				}
-				
-				@Override
-				public void mouseReleased(MouseEvent e) {
-				}
-				
-				@Override
-				public void mouseEntered(MouseEvent e) {
-					selected = finalI;
-					if (pressed != selected) panel.getComponent(selected).setBackground(new Color(255, 255, 255));
-					if (pressed != finalI) pan.setBackground(new Color(136, 208, 229));
-				}
-				
-				@Override
-				public void mouseExited(MouseEvent e) {
-					if (finalI != pressed) pan.setBackground(new Color(255, 255, 255));
-				}
-			});
+				return true;
+			}).addMouseEnteredListeners(e -> {
+				selected = finalI;
+				if (pressed != selected) panel.getComponent(selected).setBackground(new Color(255, 255, 255));
+				if (pressed != finalI) pan.setBackground(new Color(136, 208, 229));
+				return true;
+			}).addMouseExitedListeners(e -> {
+				if (finalI != pressed) pan.setBackground(new Color(255, 255, 255));
+				return true;
+			}));
 			panel.add(pan);
 			i++;
 		}

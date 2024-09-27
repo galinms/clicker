@@ -1,7 +1,5 @@
 package pixel.pixels;
 
-import pixel.pixels.data.program.MyClass;
-
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.KeyEvent;
@@ -115,8 +113,9 @@ public class ClassEditor extends JFrame implements KeyListener {
 			if (pressed != -1) pane.getComponent(pressed).setBackground(new Color(91, 165, 190));
 		}
 		else if (e.getKeyCode() == 40) { // down
-			if (pressed > -1) pane.getComponent(pressed).setBackground(pressed == selected ? new Color(136, 208, 229) : new Color(255, 255, 255));
-			if (pressed < pane.getComponentCount()-1) pressed++;
+			if (pressed > -1)
+				pane.getComponent(pressed).setBackground(pressed == selected ? new Color(136, 208, 229) : new Color(255, 255, 255));
+			if (pressed < pane.getComponentCount() - 1) pressed++;
 			if (pressed != -1) pane.getComponent(pressed).setBackground(new Color(91, 165, 190));
 		}
 		else if (e.getKeyCode() == 116) { // F5
@@ -141,7 +140,8 @@ public class ClassEditor extends JFrame implements KeyListener {
 			}
 		}
 		else if (e.getKeyCode() == 10) { // enter
-			if (pressed != -1 && !Main.m.popup.program.classes.get(pressed).name.equals("main")) Main.m.popup.addClass.setVisible(Main.m.popup.program.classes.get(pressed));
+			if (pressed != -1 && !Main.m.popup.program.classes.get(pressed).name.equals("main"))
+				Main.m.popup.addClass.setVisible(Main.m.popup.program.classes.get(pressed));
 		}
 		else if (e.getKeyCode() == 127) { // del
 			if (pressed != -1 && !Main.m.popup.program.classes.get(pressed).name.equals("main")) {

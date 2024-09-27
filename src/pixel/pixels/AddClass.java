@@ -1,5 +1,6 @@
 package pixel.pixels;
 
+import com.yellog.KeyListener;
 import pixel.pixels.data.program.MyClass;
 
 import javax.swing.*;
@@ -22,10 +23,11 @@ public class AddClass extends JFrame {
 		add(panel1);
 		name.addKeyListener(new KeyListener().addKeyReleasedListener(e -> {
 			boolean b = !name.getText().isEmpty() && !badSymbols.contains(name.getText().split("")[0]);
-			if (b) for (MyClass clazz : Main.m.popup.program.classes) if (clazz.name.equals(name.getText())) {
-				b = false;
-				break;
-			}
+			if (b) for (MyClass clazz : Main.m.popup.program.classes)
+				if (clazz.name.equals(name.getText())) {
+					b = false;
+					break;
+				}
 			save.setEnabled(b);
 			return true;
 		}));

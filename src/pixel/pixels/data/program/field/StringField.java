@@ -2,11 +2,11 @@ package pixel.pixels.data.program.field;
 
 import pixel.pixels.data.program.Program;
 
-public class StringFiled extends Field {
+public class StringField extends Field {
 	
 	public String value;
 	
-	public StringFiled(String name, String value) {
+	public StringField(String name, String value) {
 		super(name);
 		this.value = value;
 	}
@@ -18,7 +18,7 @@ public class StringFiled extends Field {
 	
 	@Override
 	public void addToFieldList(Program program) {
-		program.stringFiledList.add(this.clone());
+		program.stringFieldList.add(this.clone());
 	}
 	
 	@Override
@@ -27,8 +27,8 @@ public class StringFiled extends Field {
 	}
 	
 	@Override
-	public StringFiled clone() {
-		return new StringFiled(name, value);
+	public StringField clone() {
+		return new StringField(name, value);
 	}
 	
 }

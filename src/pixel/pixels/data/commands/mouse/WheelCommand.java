@@ -10,25 +10,18 @@ import java.awt.*;
 
 public class WheelCommand extends Command {
 	
-	public int wheelCount;
+	public String wheelCount;
 	
-	public WheelCommand(int wheelCount, int place, long delay) {
+	public WheelCommand(String wheelCount, int place, long delay) {
 		super(place, delay);
 		this.wheelCount = wheelCount;
 	}
 	
 	@Override
 	public void gui(JPanel panel) {
-		int i2 = wheelCount;
-		String direction = "вниз";
-		if (i2 < 0) {
-			i2 *= -1;
-			direction = "вверх";
-		}
 		panel.setLayout(new GridLayout(2, 2));
 		panel.add(new JLabel("Кручение колёсика"));
-		panel.add(new JLabel("Насколько повернуть: " + i2));
-		panel.add(new JLabel("Поворот: " + direction));
+		panel.add(new JLabel("Насколько повернуть: " + wheelCount));
 		panel.add(new JLabel("Задержка: " + delay));
 	}
 	
@@ -44,7 +37,7 @@ public class WheelCommand extends Command {
 	
 	@Override
 	public void run(Program program) {
-		robot.mouseWheel(wheelCount);
+		robot.mouseWheel(replaceFields(wheelCount, program));
 	}
 	
 }

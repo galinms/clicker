@@ -39,32 +39,13 @@ public class MouseMove extends JFrame {
 			if (click.getSelectedIndex() > 0) i = 1;
 			if (element == null) {
 				int place = m.popup.function.commands.size();
-				m.popup.function.commands.add(
-						new MoveCommand(
-								list,
-								Short.parseShort(speed.getValue().toString()),
-								new ClickCommand(
-										click.getSelectedIndex() - 1,
-										ClickCommand.Mode.values()[i],
-										0,
-										0,
-										0L
-								),
-								place,
-								Long.parseLong(delay.getValue().toString())
-						));
+				m.popup.function.commands.add(new MoveCommand(list, Short.parseShort(speed.getValue().toString()), new ClickCommand(click.getSelectedIndex() - 1, ClickCommand.Mode.values()[i], 0, 0, 0L), place, Long.parseLong(delay.getValue().toString())));
 			}
 			else {
 				element.delay = Long.parseLong(delay.getValue().toString());
 				element.cords = new ArrayList<>(list);
 				element.speed = Short.parseShort(speed.getValue().toString());
-				element.mouse = new ClickCommand(
-						click.getSelectedIndex() - 1,
-						ClickCommand.Mode.values()[i],
-						0,
-						1,
-						0L
-				);
+				element.mouse = new ClickCommand(click.getSelectedIndex() - 1, ClickCommand.Mode.values()[i], 0, 1, 0L);
 			}
 			setVisible(false);
 			m.popup.updateList();
@@ -78,7 +59,7 @@ public class MouseMove extends JFrame {
 		p.updateUI();
 		int i = 0;
 		for (Point point : list) {
-			JLabel l = new JLabel(point.x + " " + point.y);
+			JLabel l = new JLabel(point.cords.getX() + " " + point.cords.getY());
 			JButton b1 = new JButton("Изменить");
 			JButton b2 = new JButton("Удалить");
 			int finalI = i;

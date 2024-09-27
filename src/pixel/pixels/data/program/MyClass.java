@@ -39,18 +39,11 @@ public class MyClass {
 		for (var cmd : commands) cmd.addToCommandList(myClass);
 		return myClass;
 	}
+	
 	MyClass afterLoad() {
 		MyClass myClass = new MyClass(name, thread);
 		myClass.commands = new ArrayList<>();
-		int count = mouseMoveCommands.size() +
-				mouseClickCommands.size() +
-				mouseWheelCommands.size() +
-				textCommands.size() +
-				ifCommands .size() +
-				forCommands.size() +
-				breakForCommands.size() +
-				fieldCommands.size() +
-				printCommands.size();
+		int count = mouseMoveCommands.size() + mouseClickCommands.size() + mouseWheelCommands.size() + textCommands.size() + ifCommands.size() + forCommands.size() + breakForCommands.size() + fieldCommands.size() + printCommands.size();
 		for (var i = 0; i < count; i++) myClass.commands.add(new Command(0, 0));
 		for (var cmd : mouseMoveCommands) myClass.commands.set(cmd.place, cmd);
 		for (var cmd : mouseClickCommands) myClass.commands.set(cmd.place, cmd);
@@ -63,6 +56,8 @@ public class MyClass {
 		for (var cmd : printCommands) myClass.commands.set(cmd.place, cmd);
 		return myClass;
 	}
+	
+	
 	
 	@Override
 	public String toString() {
