@@ -37,7 +37,7 @@ public class Program {
 	
 	public void setRunFields() {
 		runFields = new ArrayList<>();
-		fields.forEach(f -> runFields.add(f.clone()));
+		fields.forEach(f -> runFields.add(f.cloneField()));
 	}
 	
 	public Field getField(String name) {

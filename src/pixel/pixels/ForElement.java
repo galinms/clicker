@@ -2,41 +2,69 @@ package pixel.pixels;
 
 import pixel.pixels.data.commands.custom.Condition;
 import pixel.pixels.data.commands.custom.ForCommand;
+import pixel.pixels.data.program.field.IntField;
+import pixel.pixels.data.program.field.StringField;
+import pixel.pixels.data.program.field.fileFields.TextFileField;
 
 import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.yellog.Utils.isNumber;
+
 public class ForElement extends JFrame {
 	
 	private JPanel panel1;
 	private JComboBox<String> clazz;
-	private JSpinner value;
+	private JTextField value;
 	private JSpinner delay;
 	private JButton save;
+	private JComboBox<String> field1;
+	private JComboBox<String> field2;
 	
-	private ForCommand element = null;
+	private transient ForCommand element = null;
 	
 	public ForElement() {
 		super("Мастер по циклам");
-		setBounds(0, 0, 300, 200);
+		setBounds(0, 0, 300, 250);
 		add(panel1);
 		
-		((SpinnerNumberModel) value.getModel()).setMinimum(0);
 		((SpinnerNumberModel) delay.getModel()).setMinimum(0);
-		clazz.addActionListener(e -> save.setEnabled(!clazz.getItemAt(clazz.getSelectedIndex()).isEmpty()));
+		
+		clazz.addActionListener(e -> updateEnabled());
+		field1.addActionListener(e -> updateEnabled());
+		
 		save.addActionListener(e -> {
 			if (element == null) {
-				Main.m.popup.function.commands.add(new ForCommand(new Condition(String.valueOf(value.getValue()), "", ""), clazz.getItemAt(clazz.getSelectedIndex()), Main.m.popup.function.commands.size(), (int) delay.getValue()));
+				Main.m.popup.function.commands.add(new ForCommand(new Condition(field1.getItemAt(field1.getSelectedIndex()), field2.getItemAt(field2.getSelectedIndex()), value.getText()), clazz.getItemAt(clazz.getSelectedIndex()), Main.m.popup.function.commands.size(), Long.parseLong(delay.getValue().toString())));
 			}
 			else {
-				element.delay = Integer.parseInt(delay.getValue().toString());
-				element.condition.left = String.valueOf(value.getValue());
-				element.programName = clazz.getItemAt(clazz.getSelectedIndex());
+				element.condition = new Condition(field1.getItemAt(field1.getSelectedIndex()), field2.getItemAt(field2.getSelectedIndex()), value.getText());
+				element.delay = Long.parseLong(delay.getValue().toString());
 			}
 			Main.m.popup.updateList();
 			super.setVisible(false);
 		});
+		
+	}
+	
+	private void updateEnabled() {
+		boolean b = clazz.getSelectedIndex() != 0;
+		field1.setEnabled(b);
+		if (b && field1.getSelectedIndex() != 0) {
+			for (var f : Main.m.popup.program.fields) {
+				if (f.name.equals(field1.getItemAt(field1.getSelectedIndex()))) {
+					value.setEnabled(f instanceof IntField);
+					field2.setEnabled(!(f instanceof IntField));
+				}
+			}
+			save.setEnabled(true);
+		}
+		else {
+			value.setEnabled(false);
+			field2.setEnabled(false);
+			save.setEnabled(false);
+		}
 	}
 	
 	private void updateClassBox() {
@@ -48,30 +76,62 @@ public class ForElement extends JFrame {
 		clazz.setSelectedIndex(0);
 	}
 	
+	private void updateFieldList() {
+		List<String> list = new ArrayList<>();
+		list.add("");
+		for (var f : Main.m.popup.program.fields) if (f instanceof IntField || f instanceof TextFileField) list.add(f.name);
+		field1.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
+		list = new ArrayList<>();
+		list.add("");
+		for (var f : Main.m.popup.program.fields) if (f instanceof StringField) list.add(f.name);
+		field2.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
+	}
+	
 	@Override
 	public void setVisible(boolean b) {
-		element = null;
+		this.element = null;
 		updateClassBox();
-		clazz.setEnabled(true);
 		
+		updateFieldList();
+		
+		value.setText("1");
 		delay.setValue(5);
-		value.setValue(1);
 		
-		save.setEnabled(false);
+		clazz.setEnabled(true);
+		updateEnabled();
 		super.setVisible(b);
 	}
 	
 	public void setVisible(ForCommand element) {
 		this.element = element;
-		
-		clazz.setModel(new DefaultComboBoxModel<>(new String[]{element.programName}));
-		clazz.setSelectedIndex(0);
+		updateClassBox();
+		updateFieldList();
+		for (int i = 0; i < clazz.getItemCount(); i++) {
+			if (clazz.getItemAt(i).equals(element.programName)) {
+				clazz.setSelectedIndex(i);
+				break;
+			}
+		}
 		clazz.setEnabled(false);
 		
-		value.setValue(Integer.parseInt(element.condition.left));
+		for (int i = 0; i < field1.getItemCount(); i++) {
+			if (field1.getItemAt(i).equals(element.condition.left)) {
+				field1.setSelectedIndex(i);
+				break;
+			}
+		}
+		for (int i = 0; i < field2.getItemCount(); i++) {
+			if (field2.getItemAt(i).equals(element.condition.middle)) {
+				field2.setSelectedIndex(i);
+				break;
+			}
+		}
+		
+		if (isNumber(element.condition.right)) value.setText(element.condition.right);
+		
 		delay.setValue(element.delay);
 		
-		save.setEnabled(true);
+		updateEnabled();
 		super.setVisible(true);
 	}
 	

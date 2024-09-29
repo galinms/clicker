@@ -17,6 +17,7 @@ import java.io.FileReader;
 import java.io.IOException;
 
 import static pixel.pixels.StartProgram.breakFor;
+import static pixel.pixels.StartProgram.continueFor;
 
 public class ForCommand extends Command {
 	
@@ -70,12 +71,15 @@ public class ForCommand extends Command {
 		Field field = program.getField(condition.left);
 		if (field == null) throw new IllegalArgumentException();
 		
+		breakFor = false;
+		
 		if (field instanceof IntField f) {
 			if (condition.right.equals("inf")) for (; ; ) {
 				if (breakFor) {
 					breakFor = false;
 					return;
 				}
+				continueFor = false;
 				if (!Main.m.popup.isStarted) return;
 				new StartProgram(cl, program).start();
 			}
@@ -84,6 +88,7 @@ public class ForCommand extends Command {
 					breakFor = false;
 					return;
 				}
+				continueFor = false;
 				if (!Main.m.popup.isStarted) return;
 				new StartProgram(cl, program).start();
 			}
@@ -99,6 +104,7 @@ public class ForCommand extends Command {
 						breakFor = false;
 						return;
 					}
+					continueFor = false;
 					if (!Main.m.popup.isStarted) return;
 					f1.value = s;
 					new StartProgram(cl, program).start();

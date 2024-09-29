@@ -37,7 +37,7 @@ public class WheelCommand extends Command {
 	
 	@Override
 	public void run(Program program) {
-		robot.mouseWheel(replaceFields(wheelCount, program));
+		robot.mouseWheel(replaceFields(wheelCount, program).intValue());
 	}
 	
 }

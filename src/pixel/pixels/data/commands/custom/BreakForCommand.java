@@ -1,5 +1,6 @@
 package pixel.pixels.data.commands.custom;
 
+import pixel.pixels.StartProgram;
 import pixel.pixels.data.commands.Command;
 import pixel.pixels.data.program.MyClass;
 import pixel.pixels.data.program.Program;
@@ -9,14 +10,18 @@ import java.awt.*;
 
 public class BreakForCommand extends Command {
 	
-	public BreakForCommand(int place, long delay) {
+	boolean isContinue = false;
+	
+	public BreakForCommand(boolean isContinue, int place, long delay) {
 		super(place, delay);
+		this.isContinue = isContinue;
 	}
 	
 	@Override
 	public void gui(JPanel panel) {
 		panel.setLayout(new GridLayout(1, 1));
-		panel.add(new JLabel("Прервать выполнение цикла"));
+		if (isContinue) panel.add(new JLabel("Прервать выполнение итерации"));
+		else panel.add(new JLabel("Прервать выполнение цикла"));
 	}
 	
 	@Override
@@ -26,7 +31,8 @@ public class BreakForCommand extends Command {
 	
 	@Override
 	public void run(Program program) {
-	
+		if (isContinue) StartProgram.continueFor = true;
+		else StartProgram.breakFor = true;
 	}
 	
 }

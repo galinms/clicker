@@ -40,6 +40,7 @@ public class Popup extends JFrame implements NativeKeyListener, KeyListener {
 	public final AddClass addClass = new AddClass();
 	public final ForElement forElement = new ForElement();
 	public final IfElement ifElement = new IfElement();
+	public final ForCommands forCommands = new ForCommands();
 	public KeyBoard keyBoard;
 	
 	public transient Program program;

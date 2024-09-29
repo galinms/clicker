@@ -49,7 +49,7 @@ public class MoveCommand extends Command {
 	@Override
 	public void run(Program program) {
 		for (Point p : cords)
-			robot.mouseMove(replaceFields(p.cords.getX(), program), replaceFields(p.cords.getY(), program), mouse.mode != ClickCommand.Mode.click, mouse.button, speed, p.delay);
+			robot.mouseMove(replaceFields(p.cords.getX(), program).intValue(), replaceFields(p.cords.getY(), program).intValue(), mouse.mode != ClickCommand.Mode.click, mouse.button, speed, p.delay);
 	}
 	
 }

@@ -7,11 +7,9 @@ import pixel.pixels.data.program.Program;
 
 import javax.swing.*;
 import java.awt.*;
-import java.util.logging.Logger;
 
 public class Command {
 	
-	protected static final Logger logger = Logger.getLogger(Command.class.getName());
 	protected static final Robot robot;
 	
 	static {
@@ -54,9 +52,9 @@ public class Command {
 		return "Command{name = '" + getClass().getSimpleName() + "', delay = '" + delay + "', place = '" + place + "'}";
 	}
 	
-	protected final int replaceFields(String s, Program program) {
+	protected final Double replaceFields(String s, Program program) {
 		for (var f : program.runFields) s = s.replaceAll("~~" + f.name + "~~", f.getValue().toString());
-		return new DoubleEvaluator().evaluate(s).intValue();
+		return new DoubleEvaluator().evaluate(s);
 	}
 	
 }

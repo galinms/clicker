@@ -18,7 +18,7 @@ public class StringField extends Field {
 	
 	@Override
 	public void addToFieldList(Program program) {
-		program.stringFieldList.add(this.clone());
+		program.stringFieldList.add(this.cloneField());
 	}
 	
 	@Override
@@ -27,7 +27,33 @@ public class StringField extends Field {
 	}
 	
 	@Override
-	public StringField clone() {
+	public boolean compare(Object value, String mode) {
+		if (value instanceof String s) {
+			return switch (mode) {
+				case "<" -> s.length() < this.value.length();
+				case ">" -> s.length() > this.value.length();
+				case "<=" -> s.length() <= this.value.length();
+				case ">=" -> s.length() >= this.value.length();
+				default -> s.equals(this.value);
+			};
+		}
+		return false;
+	}
+	
+	@Override
+	public void change(String condition, String value, Program program) {
+		switch (condition) {
+			case "+=" -> this.value += value;
+			case "-=" -> this.value = this.value.replaceFirst(value, "");
+			default -> {
+				for (var f : program.runFields) value = value.replaceAll("~~" + f.name + "~~", f.getValue().toString());
+				this.value = value;
+			}
+		}
+	}
+	
+	@Override
+	public StringField cloneField() {
 		return new StringField(name, value);
 	}
 	

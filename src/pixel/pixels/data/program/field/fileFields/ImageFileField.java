@@ -24,8 +24,13 @@ public class ImageFileField extends Field {
 	}
 	
 	@Override
+	public String getNameAsString() {
+		return "Изображение";
+	}
+	
+	@Override
 	public void addToFieldList(Program program) {
-		program.imageFileFields.add(this.clone());
+		program.imageFileFields.add(this.cloneField());
 	}
 	
 	@Override
@@ -53,7 +58,7 @@ public class ImageFileField extends Field {
 	}
 	
 	@Override
-	public ImageFileField clone() {
+	public ImageFileField cloneField() {
 		return new ImageFileField(name, path);
 	}
 	

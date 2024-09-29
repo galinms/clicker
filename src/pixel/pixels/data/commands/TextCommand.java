@@ -48,6 +48,10 @@ public class TextCommand extends Command {
 		for (String s1 : s.split("~~~")) {
 			if (s1.contains("~~")) {
 				String[] s2 = s1.split("~~");
+				if (s2[0].equalsIgnoreCase("math")) {
+					robot.enterText(String.valueOf(replaceFields(s2[1], program)), 0);
+					continue;
+				}
 				int i = Integer.parseInt(s2[1]);
 				if (i == 0) robot.enterCommand(s2[0], 0);
 				else if (i == 1) robot.commandPress(s2[0]);

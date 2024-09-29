@@ -18,7 +18,7 @@ public class StartProgram {
 	private final Logger logger = Logger.getLogger(getClass().getName());
 	
 	public static boolean breakFor = false;
-	public boolean breakForL = false;
+	public static boolean continueFor = false;
 	
 	public StartProgram(MyClass cl, Program program) throws AWTException {
 		myClass = cl;
@@ -31,7 +31,7 @@ public class StartProgram {
 			var start = System.currentTimeMillis();
 			for (Command c : myClass.commands) {
 				if (!Main.m.popup.isStarted) return;
-				if (breakForL) return;
+				if (breakFor || continueFor) return;
 				sleep(c.delay);
 				c.run(program);
 			}

@@ -8,8 +8,8 @@
       <element id="extracted-dir" path="$PROJECT_DIR$/../Plagins/gson/gson-2.8.9-sources.jar" path-in-jar="/" />
       <element id="extracted-dir" path="$PROJECT_DIR$/../Plagins/jgoodies-common-1.8.1/jgoodies-common-1.8.1.jar" path-in-jar="/" />
       <element id="extracted-dir" path="$PROJECT_DIR$/../Plagins/JnativeHook/jnativehook-2.2.2.jar" path-in-jar="/" />
-      <element id="extracted-dir" path="$PROJECT_DIR$/../robot/out/artifacts/robot_jar/robot.jar" path-in-jar="/" />
       <element id="extracted-dir" path="$PROJECT_DIR$/../Plagins/jgoodies-binding-2.13.0/jgoodies-binding-2.13.0.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/../libs/out/artifacts/libs_jar/libs.jar" path-in-jar="/" />
     </root>
   </artifact>
 </component>

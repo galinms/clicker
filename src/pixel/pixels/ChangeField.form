@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <form xmlns="http://www.intellij.com/uidesigner/form/" version="1" bind-to-class="pixel.pixels.ChangeField">
   <grid id="27dc6" binding="panel1" default-binding="true" layout-manager="FormLayout">
-    <rowspec value="center:d:grow"/>
+    <rowspec value="center:max(d;4px):grow"/>
     <rowspec value="top:4dlu:noGrow"/>
-    <rowspec value="center:d:grow"/>
+    <rowspec value="center:max(d;4px):grow"/>
     <rowspec value="top:4dlu:noGrow"/>
-    <rowspec value="center:d:grow"/>
-    <rowspec value="top:4dlu:noGrow"/>
-    <rowspec value="center:max(d;4px):noGrow"/>
+    <rowspec value="center:max(d;4px):grow"/>
     <rowspec value="top:4dlu:noGrow"/>
     <rowspec value="center:max(d;4px):noGrow"/>
-    <colspec value="fill:d:grow"/>
+    <rowspec value="top:4dlu:noGrow"/>
+    <rowspec value="center:max(d;4px):grow"/>
+    <colspec value="fill:d:grow(0.19999999999999998)"/>
     <colspec value="left:4dlu:noGrow"/>
     <colspec value="fill:d:grow"/>
     <constraints>
@@ -26,35 +26,6 @@
         </constraints>
         <properties>
           <text value="Имя переменной"/>
-        </properties>
-      </component>
-      <component id="7e663" class="javax.swing.JComboBox" binding="comboBox">
-        <constraints>
-          <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
-          <forms defaultalign-horz="false" defaultalign-vert="false"/>
-        </constraints>
-        <properties>
-          <enabled value="false"/>
-          <model>
-            <item value="Установить"/>
-            <item value="Добавить"/>
-            <item value="Вычесть"/>
-            <item value="Умножить"/>
-            <item value="Разделить"/>
-          </model>
-        </properties>
-      </component>
-      <component id="b59e6" class="javax.swing.JComboBox" binding="comboBox1">
-        <constraints>
-          <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
-          <forms/>
-        </constraints>
-        <properties>
-          <enabled value="false"/>
-          <model>
-            <item value="Значение"/>
-            <item value="Переменная"/>
-          </model>
         </properties>
       </component>
       <component id="3ac0f" class="javax.swing.JLabel">
@@ -83,30 +54,6 @@
         </constraints>
         <properties/>
       </component>
-      <component id="84d98" class="javax.swing.JComboBox" binding="valueBool">
-        <constraints>
-          <grid row="2" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="2" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
-          <forms/>
-        </constraints>
-        <properties>
-          <enabled value="true"/>
-          <model>
-            <item value="True"/>
-            <item value="False"/>
-          </model>
-          <visible value="false"/>
-        </properties>
-      </component>
-      <component id="5632d" class="javax.swing.JSpinner" binding="valueInt">
-        <constraints>
-          <grid row="4" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
-          <forms defaultalign-horz="false"/>
-        </constraints>
-        <properties>
-          <enabled value="true"/>
-          <visible value="false"/>
-        </properties>
-      </component>
       <component id="fb41b" class="javax.swing.JSpinner" binding="delay">
         <constraints>
           <grid row="6" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false"/>
@@ -115,6 +62,42 @@
         <properties>
           <name value=""/>
         </properties>
+      </component>
+      <component id="fa056" class="javax.swing.JLabel">
+        <constraints>
+          <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+          <forms/>
+        </constraints>
+        <properties>
+          <text value="Операция"/>
+        </properties>
+      </component>
+      <component id="96b35" class="javax.swing.JLabel">
+        <constraints>
+          <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="0" anchor="8" fill="0" indent="0" use-parent-layout="false"/>
+          <forms/>
+        </constraints>
+        <properties>
+          <text value="Значение"/>
+        </properties>
+      </component>
+      <component id="78d47" class="javax.swing.JTextField" binding="condition">
+        <constraints>
+          <grid row="2" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+            <preferred-size width="150" height="-1"/>
+          </grid>
+          <forms defaultalign-horz="false"/>
+        </constraints>
+        <properties/>
+      </component>
+      <component id="7a722" class="javax.swing.JTextField" binding="value">
+        <constraints>
+          <grid row="4" column="2" row-span="1" col-span="1" vsize-policy="0" hsize-policy="6" anchor="8" fill="1" indent="0" use-parent-layout="false">
+            <preferred-size width="150" height="-1"/>
+          </grid>
+          <forms defaultalign-horz="false"/>
+        </constraints>
+        <properties/>
       </component>
     </children>
   </grid>

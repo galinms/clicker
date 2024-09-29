@@ -2,6 +2,11 @@ package pixel.pixels;
 
 import pixel.pixels.data.commands.custom.Condition;
 import pixel.pixels.data.commands.custom.IfCommand;
+import pixel.pixels.data.program.field.BoolField;
+import pixel.pixels.data.program.field.IntField;
+import pixel.pixels.data.program.field.StringField;
+import pixel.pixels.data.program.field.fileFields.ImageFileField;
+import pixel.pixels.data.program.field.fileFields.TextFileField;
 
 import javax.swing.*;
 import java.util.ArrayList;
@@ -16,8 +21,10 @@ public class IfElement extends JFrame {
 	private JSpinner delay;
 	private JComboBox<String> clazz;
 	private JTextField condition;
+	private JLabel conditionName;
+	private JLabel valueName;
 	
-	private IfCommand element = null;
+	private transient IfCommand element = null;
 	
 	public IfElement() {
 		super("Мастер по условиям");
@@ -26,7 +33,37 @@ public class IfElement extends JFrame {
 		((SpinnerNumberModel) delay.getModel()).setMinimum(0);
 		
 		clazz.addActionListener(e -> updateEnabled());
-		field.addActionListener(e -> updateEnabled());
+		field.addActionListener(e -> {
+			updateEnabled();
+			if (field.getSelectedIndex() != 0) for (var f : Main.m.popup.program.fields) if (f.name.equals(field.getItemAt(field.getSelectedIndex()))) {
+				if (f instanceof IntField) {
+					condition.setText("==");
+					value.setText("0");
+				}
+				else if (f instanceof StringField) {
+					condition.setText("==");
+					value.setText("");
+				}
+				else if (f instanceof BoolField) {
+					condition.setText("==");
+					value.setText("true");
+				}
+				else if (f instanceof ImageFileField) {
+					condition.setText("0");
+					value.setText("0");
+				}
+				
+				if (f instanceof ImageFileField) {
+					conditionName.setText("x начала");
+					valueName.setText("y начала");
+				}
+				else {
+					conditionName.setText("Условие");
+					valueName.setText("Значение");
+				}
+				break;
+			}
+		});
 		
 		save.addActionListener(e -> {
 			if (element == null) {
@@ -64,7 +101,7 @@ public class IfElement extends JFrame {
 	private void updateFieldList() {
 		List<String> list = new ArrayList<>();
 		list.add("");
-		for (var f : Main.m.popup.program.fields) list.add(f.name);
+		for (var f : Main.m.popup.program.fields) if (!(f instanceof TextFileField)) list.add(f.name);
 		field.setModel(new DefaultComboBoxModel<>(list.toArray(new String[]{})));
 		field.setSelectedIndex(0);
 	}
@@ -77,6 +114,9 @@ public class IfElement extends JFrame {
 		
 		condition.setText("");
 		value.setText("");
+		
+		conditionName.setText("Условие");
+		valueName.setText("Значение");
 		
 		delay.setValue(5);
 		

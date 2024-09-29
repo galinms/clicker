@@ -18,12 +18,17 @@ public class TextFileField extends Field {
 	}
 	
 	@Override
-	public void addToFieldList(Program program) {
-		program.textFileFields.add(this.clone());
+	public String getNameAsString() {
+		return "Текстовый файл";
 	}
 	
 	@Override
-	public TextFileField clone() {
+	public void addToFieldList(Program program) {
+		program.textFileFields.add(this.cloneField());
+	}
+	
+	@Override
+	public TextFileField cloneField() {
 		return new TextFileField(name, path);
 	}
 	

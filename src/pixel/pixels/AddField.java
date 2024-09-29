@@ -9,6 +9,7 @@ import pixel.pixels.data.program.field.fileFields.ImageFileField;
 import pixel.pixels.data.program.field.fileFields.TextFileField;
 
 import javax.swing.*;
+import java.util.Random;
 
 public class AddField extends JFrame {
 	
@@ -18,7 +19,7 @@ public class AddField extends JFrame {
 	private JTextField value;
 	private JButton save;
 	
-	private Field element = null;
+	private transient Field element = null;
 	
 	private boolean isCorrectName = false;
 	
@@ -28,6 +29,14 @@ public class AddField extends JFrame {
 		super("Мастер по переменным");
 		setBounds(0, 0, 330, 160);
 		add(panel1);
+		
+		type.addActionListener(e -> {
+			switch (type.getSelectedIndex()) {
+				case 1 -> value.setText("true");
+				case 2, 3, 4 -> value.setText("");
+				default -> value.setText("0");
+			}
+		});
 		
 		name.addKeyListener(new KeyListener().addKeyReleasedListener(e -> {
 			isCorrectName = !name.getText().isEmpty() && !badSymbols.contains(name.getText().split("")[0]);
@@ -57,28 +66,36 @@ public class AddField extends JFrame {
 		});
 	}
 	
+	private static final Random random = new Random();
+	
 	@Override
 	public void setVisible(boolean b) {
-		name.setText("");
-		type.setSelectedIndex(0);
 		element = null;
+		
+		type.setSelectedIndex(0);
+		name.setText("newField_" + random.nextInt(1000));
+		value.setText("0");
+		
 		name.setEnabled(true);
-		save.setEnabled(false);
-		isCorrectName = false;
+		
 		super.setVisible(b);
 	}
 	
 	public void setVisible(Field field) {
+		this.element = field;
+		
 		if (field instanceof IntField) type.setSelectedIndex(0);
 		else if (field instanceof BoolField) type.setSelectedIndex(1);
-		else if (field instanceof StringField) type.setSelectedIndex(1);
-		else if (field instanceof TextFileField) type.setSelectedIndex(1);
-		else if (field instanceof ImageFileField) type.setSelectedIndex(1);
+		else if (field instanceof StringField) type.setSelectedIndex(2);
+		else if (field instanceof TextFileField) type.setSelectedIndex(3);
+		else if (field instanceof ImageFileField) type.setSelectedIndex(4);
+		
 		value.setText(field.getValue().toString());
 		name.setText(field.name);
-		this.element = field;
+		
 		save.setEnabled(true);
 		name.setEnabled(false);
+		
 		super.setVisible(true);
 	}
 	

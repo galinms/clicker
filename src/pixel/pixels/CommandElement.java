@@ -23,7 +23,7 @@ public class CommandElement extends JFrame {
 			super.setVisible(false);
 		});
 		forButton.addActionListener(e -> {
-			Main.m.popup.forElement.setVisible(true);
+			Main.m.popup.forCommands.setVisible(true);
 			super.setVisible(false);
 		});
 	}

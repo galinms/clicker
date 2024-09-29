@@ -54,7 +54,7 @@
           <forms/>
         </constraints>
         <properties>
-          <enabled value="false"/>
+          <enabled value="true"/>
           <text value="Сохранить"/>
         </properties>
       </component>

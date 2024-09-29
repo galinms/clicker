@@ -23,19 +23,17 @@ public class IntField extends Field {
 	
 	@Override
 	public void addToFieldList(Program program) {
-		program.intFields.add(this.clone());
+		program.intFields.add(this.cloneField());
 	}
 	
 	@Override
-	public void change(Object value, int mode) {
-		if (value instanceof Integer v) {
-			switch (mode) {
-				case 1 -> this.value += v;
-				case 2 -> this.value -= v;
-				case 3 -> this.value *= v;
-				case 4 -> this.value /= v;
-				default -> this.value = v;
-			}
+	public void change(String condition, String value, Program program) {
+		switch (condition) {
+			case "+=" -> this.value += replaceFields(value, program).intValue();
+			case "-=" -> this.value -= replaceFields(value, program).intValue();
+			case "*=" -> this.value *= replaceFields(value, program).intValue();
+			case "/=" -> this.value /= replaceFields(value, program).intValue();
+			default -> this.value = replaceFields(value, program).intValue();
 		}
 	}
 	
@@ -61,7 +59,7 @@ public class IntField extends Field {
 	}
 	
 	@Override
-	public IntField clone() {
+	public IntField cloneField() {
 		return new IntField(name, value);
 	}
 	
